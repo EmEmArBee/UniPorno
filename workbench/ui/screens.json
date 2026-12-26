@@ -1,0 +1,6736 @@
+{
+ "colors": {
+  "BASS": [
+   158,
+   130,
+   236
+  ],
+  "COMP": [
+   70,
+   196,
+   176
+  ],
+  "DRUMS": [
+   236,
+   104,
+   88
+  ],
+  "LEAD": [
+   236,
+   124,
+   184
+  ],
+  "PAD": [
+   96,
+   164,
+   240
+  ],
+  "PENDING": [
+   250,
+   226,
+   90
+  ],
+  "SONG": [
+   255,
+   184,
+   70
+  ],
+  "TEXTURE": [
+   186,
+   168,
+   138
+  ],
+  "VINYL": [
+   16,
+   0,
+   8
+  ]
+ },
+ "defaults": {
+  "ARP": {
+   "go": "mixer"
+  },
+  "FX": {
+   "go": "levelsKnobs"
+  },
+  "GLO": {
+   "go": "prefs"
+  },
+  "HOME": {
+   "go": "home"
+  },
+  "KEY0": {
+   "do": "mute",
+   "long": {
+    "do": "solo",
+    "part": "drums"
+   },
+   "part": "drums"
+  },
+  "KEY1": {
+   "do": "move"
+  },
+  "KEY2": {
+   "do": "mute",
+   "long": {
+    "do": "solo",
+    "part": "bass"
+   },
+   "part": "bass"
+  },
+  "KEY26": {
+   "do": "stutter"
+  },
+  "KEY4": {
+   "do": "mute",
+   "long": {
+    "do": "solo",
+    "part": "keys"
+   },
+   "part": "keys"
+  },
+  "KEY6": {
+   "do": "mute",
+   "long": {
+    "do": "solo",
+    "part": "lead"
+   },
+   "part": "lead"
+  },
+  "KEY7": {
+   "do": "mute",
+   "long": {
+    "do": "solo",
+    "part": "pad"
+   },
+   "part": "pad"
+  },
+  "PLAY": {
+   "do": "play"
+  },
+  "SEL": {
+   "go": "sections"
+  },
+  "SEQ": {
+   "do": "reroll"
+  }
+ },
+ "fields": {
+  "bassIns": {
+   "name": "INSTRUMENT",
+   "options": true,
+   "row": "bass"
+  },
+  "bassLine": {
+   "format": "variant",
+   "max": 99,
+   "min": 0,
+   "name": "LINE",
+   "row": "bassLine"
+  },
+  "compFill": {
+   "name": "STRUM FILL",
+   "options": true,
+   "row": "strumFill"
+  },
+  "compIns": {
+   "name": "INSTRUMENT",
+   "options": true,
+   "row": "keys"
+  },
+  "compReg": {
+   "name": "REGISTER",
+   "options": true,
+   "row": "keysOct"
+  },
+  "compRhythm": {
+   "name": "RHYTHM",
+   "options": true,
+   "row": "rhythm"
+  },
+  "compThin": {
+   "name": "BUSY LEAD THINS",
+   "options": true,
+   "row": "busyThin"
+  },
+  "compVoicing": {
+   "format": "variant",
+   "max": 99,
+   "min": 0,
+   "name": "VOICINGS",
+   "row": "voicings"
+  },
+  "compWith": {
+   "name": "OVER A LOW LEAD",
+   "options": true,
+   "row": "keysWith"
+  },
+  "drumKick": {
+   "name": "KICK",
+   "options": true,
+   "row": "kick"
+  },
+  "drumKit": {
+   "name": "KIT",
+   "options": true,
+   "row": "kit"
+  },
+  "drumPattern": {
+   "name": "PATTERN",
+   "options": true,
+   "row": "pattern"
+  },
+  "drumRide": {
+   "name": "RIDE",
+   "options": true,
+   "row": "ride"
+  },
+  "drumVar": {
+   "format": "variant",
+   "max": 99,
+   "min": 0,
+   "name": "VARIATION",
+   "row": "drumsVar"
+  },
+  "endless": {
+   "name": "STAY ON SONG",
+   "now": true,
+   "options": true,
+   "row": "endless",
+   "wrap": 2
+  },
+  "key": {
+   "format": "key",
+   "name": "KEY",
+   "row": "key",
+   "wrap": 12
+  },
+  "leadIns": {
+   "name": "INSTRUMENT",
+   "options": true,
+   "row": "lead"
+  },
+  "leadLoopSet": {
+   "name": "LOOP",
+   "options": true,
+   "row": "leadLoop"
+  },
+  "leadPhrase": {
+   "format": "variant",
+   "max": 99,
+   "min": 0,
+   "name": "PHRASE",
+   "row": "phrase"
+  },
+  "leadReg": {
+   "name": "REGISTER",
+   "options": true,
+   "row": "leadOct"
+  },
+  "leadStyleSet": {
+   "name": "STYLE",
+   "options": true,
+   "row": "leadStyle"
+  },
+  "loop": {
+   "name": "LOOP",
+   "now": true,
+   "options": true,
+   "row": "loop",
+   "wrap": 2
+  },
+  "mode": {
+   "format": "mode",
+   "name": "SCALE",
+   "row": "mode",
+   "wrap": 6
+  },
+  "mood": {
+   "format": "mood",
+   "max": 3,
+   "min": 0,
+   "name": "MOOD",
+   "row": "mood"
+  },
+  "motion": {
+   "max": 100,
+   "min": 0,
+   "name": "MOTION",
+   "row": "motion"
+  },
+  "move": {
+   "name": "END",
+   "now": true,
+   "options": true,
+   "row": "move"
+  },
+  "padIns": {
+   "name": "INSTRUMENT",
+   "options": true,
+   "row": "pad"
+  },
+  "padNotes": {
+   "format": "variant",
+   "max": 99,
+   "min": 0,
+   "name": "NOTES",
+   "row": "padNotes"
+  },
+  "padOnSet": {
+   "name": "ON/OFF",
+   "options": true,
+   "row": "padOn"
+  },
+  "padPlaceSet": {
+   "name": "PLACE",
+   "options": true,
+   "row": "padPlace"
+  },
+  "songColor": {
+   "name": "CHORD COLOR",
+   "options": true,
+   "row": "color"
+  },
+  "songMap": {
+   "name": "LAYOUT",
+   "options": true,
+   "row": "map"
+  },
+  "songProg": {
+   "name": "CHORDS",
+   "options": true,
+   "row": "prog"
+  },
+  "songSwing": {
+   "name": "SWING",
+   "options": true,
+   "row": "swing"
+  },
+  "tempo": {
+   "max": 180,
+   "min": 140,
+   "name": "TEMPO",
+   "row": "tempo"
+  },
+  "texAmb": {
+   "name": "AMBIENCE",
+   "options": true,
+   "row": "ambience"
+  },
+  "texDust": {
+   "name": "DUST",
+   "options": true,
+   "row": "dust"
+  },
+  "texNoise": {
+   "name": "NOISE",
+   "options": true,
+   "row": "noise"
+  }
+ },
+ "home": "now",
+ "icons": {
+  "bass": [
+   "##.......",
+   ".##......",
+   "...#.#...",
+   "....###..",
+   "....#####",
+   "....#####",
+   ".....###"
+  ],
+  "comp": [
+   "#########",
+   "#.#.#.#.#",
+   "#.#.#.#.#",
+   "#.......#",
+   "#########",
+   ".........",
+   "........."
+  ],
+  "drums": [
+   ".#######.",
+   "#.......#",
+   "##.....##",
+   "#.#####.#",
+   "#.......#",
+   "#.......#",
+   ".#######."
+  ],
+  "lead": [
+   ".....#...",
+   ".....##..",
+   ".....#.#.",
+   ".....#...",
+   "..####...",
+   ".#####...",
+   "..###...."
+  ],
+  "lock": [
+   "...###...",
+   "..#...#..",
+   "..#...#..",
+   ".#######.",
+   ".###.###.",
+   ".###.###.",
+   ".#######."
+  ],
+  "lockBody": [
+   "#########",
+   "#########",
+   "####.####",
+   "####.####",
+   "####.####",
+   "#########",
+   "#########"
+  ],
+  "lockTop": [
+   "..#####..",
+   ".##...##.",
+   ".##...##.",
+   ".##...##."
+  ],
+  "pad": [
+   ".........",
+   ".##......",
+   "#..#....#",
+   "....#..#.",
+   ".....##..",
+   ".........",
+   "........."
+  ],
+  "song": [
+   "......###",
+   "...###..#",
+   "...#....#",
+   "...#....#",
+   "...#..###",
+   ".###.####",
+   "####..##.",
+   ".##......"
+  ],
+  "texture": [
+   "#.....#..",
+   "...#....#",
+   ".#.......",
+   ".....#...",
+   "#.......#",
+   "...#.#...",
+   ".#.....#."
+  ]
+ },
+ "keyLeds": {
+  "lanes": [
+   0,
+   2,
+   4,
+   6,
+   7
+  ],
+  "parts": [
+   "drums",
+   "bass",
+   "keys",
+   "lead",
+   "pad"
+  ]
+ },
+ "lines": {
+  "keyline": "{key} {mode}  {tempo} BPM",
+  "place": "{map}  {section}  {bar}/{bars}"
+ },
+ "parts": [
+  "pSong",
+  "pDrums",
+  "pBass",
+  "pComp",
+  "pLead",
+  "pPad",
+  "pTexture"
+ ],
+ "screens": {
+  "levels": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": "song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "after": 8,
+       "color": "HI",
+       "font": "T",
+       "text": "LOOP",
+       "when": [
+        "song",
+        "looping"
+       ],
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": "!song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": "known",
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "WHITE",
+       "rect": [
+        2,
+        0,
+        2,
+        26
+       ]
+      },
+      {
+       "color": "WHITE",
+       "font": "B",
+       "text": "MIXER",
+       "x": 10,
+       "y": 4
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "right": 232,
+       "text": "{chord}",
+       "when": [
+        "song",
+        "!pending"
+       ],
+       "y": 5
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{pending}",
+       "when": "pending",
+       "y": 8
+      }
+     ],
+     "h": 28,
+     "y": 18
+    },
+    {
+     "draw": [
+      {
+       "faders": [
+        6,
+        0,
+        228,
+        140
+       ],
+       "labels": [
+        "DRUMS",
+        "BASS",
+        "ACCOMP",
+        "LEAD",
+        "PAD",
+        "TXTR"
+       ],
+       "parts": [
+        "drums",
+        "bass",
+        "keys",
+        "lead",
+        "pad",
+        "texture"
+       ]
+      }
+     ],
+     "h": 140,
+     "y": 50
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        8,
+        0,
+        224,
+        1
+       ]
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "ALGO PICK   K1 LEVEL   K2 MUTE   K3 SOLO",
+       "x": 8,
+       "y": 8
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "ENV BACK  ARP PARTS   HOME MAIN",
+       "x": 8,
+       "y": 24
+      }
+     ],
+     "h": 44,
+     "y": 196
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "cursor"
+    },
+    "FX": {
+     "go": "back"
+    },
+    "K1": {
+     "do": "level"
+    },
+    "K2": {
+     "do": "mute"
+    },
+    "K3": {
+     "do": "solo"
+    },
+    "SELECT": {
+     "do": "cursor"
+    }
+   },
+   "lanes": [
+    "drums",
+    "bass",
+    "keys",
+    "lead",
+    "pad",
+    "texture"
+   ],
+   "say": [
+    "MIXER. ",
+    {
+     "text": "{section}, BAR {bar} OF {bars}",
+     "when": "song"
+    }
+   ],
+   "title": "Mixer"
+  },
+  "levelsKnobs": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": "song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "after": 8,
+       "color": "HI",
+       "font": "T",
+       "text": "LOOP",
+       "when": [
+        "song",
+        "looping"
+       ],
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": "!song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": "known",
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "WHITE",
+       "rect": [
+        2,
+        0,
+        2,
+        26
+       ]
+      },
+      {
+       "color": "WHITE",
+       "font": "B",
+       "text": "MIXER",
+       "x": 10,
+       "y": 4
+      },
+      {
+       "after": 8,
+       "color": "GRAY",
+       "font": "T",
+       "text": "{page}",
+       "y": 8
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "right": 232,
+       "text": "{chord}",
+       "when": [
+        "song",
+        "!pending"
+       ],
+       "y": 5
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{pending}",
+       "when": "pending",
+       "y": 8
+      }
+     ],
+     "h": 28,
+     "y": 18
+    },
+    {
+     "draw": [
+      {
+       "faders": [
+        6,
+        0,
+        228,
+        140
+       ],
+       "labels": [
+        "DRUMS",
+        "BASS",
+        "ACCOMP",
+        "LEAD",
+        "PAD",
+        "TXTR"
+       ],
+       "parts": [
+        "drums",
+        "bass",
+        "keys",
+        "lead",
+        "pad",
+        "texture"
+       ],
+       "tags": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "",
+        ""
+       ]
+      }
+     ],
+     "h": 140,
+     "y": 50
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        8,
+        0,
+        224,
+        1
+       ]
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "K1-K4 LEVEL   SELECT PAD/TXTR   KEY MUTE/SOLO",
+       "x": 8,
+       "y": 8
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "ENV BACK  ARP PARTS   HOME MAIN",
+       "x": 8,
+       "y": 24
+      }
+     ],
+     "h": 44,
+     "y": 196
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "page"
+    },
+    "FX": {
+     "go": "back"
+    },
+    "HOME": {
+     "go": "home"
+    },
+    "K1": {
+     "do": "level",
+     "part": "drums"
+    },
+    "K2": {
+     "do": "level",
+     "part": "bass"
+    },
+    "K3": {
+     "do": "level",
+     "part": "keys"
+    },
+    "K4": {
+     "do": "level",
+     "part": "lead"
+    },
+    "SELECT": {
+     "do": "page"
+    }
+   },
+   "pages": [
+    "levelsKnobs",
+    "levelsKnobs2"
+   ],
+   "say": [
+    "MIXER, PAGE {page}. ",
+    {
+     "text": "{section}, BAR {bar} OF {bars}",
+     "when": "song"
+    }
+   ],
+   "title": "Mixer: knobs"
+  },
+  "levelsKnobs2": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": "song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "after": 8,
+       "color": "HI",
+       "font": "T",
+       "text": "LOOP",
+       "when": [
+        "song",
+        "looping"
+       ],
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": "!song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": "known",
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "WHITE",
+       "rect": [
+        2,
+        0,
+        2,
+        26
+       ]
+      },
+      {
+       "color": "WHITE",
+       "font": "B",
+       "text": "MIXER",
+       "x": 10,
+       "y": 4
+      },
+      {
+       "after": 8,
+       "color": "GRAY",
+       "font": "T",
+       "text": "{page}",
+       "y": 8
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "right": 232,
+       "text": "{chord}",
+       "when": [
+        "song",
+        "!pending"
+       ],
+       "y": 5
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{pending}",
+       "when": "pending",
+       "y": 8
+      }
+     ],
+     "h": 28,
+     "y": 18
+    },
+    {
+     "draw": [
+      {
+       "faders": [
+        6,
+        0,
+        228,
+        140
+       ],
+       "labels": [
+        "DRUMS",
+        "BASS",
+        "ACCOMP",
+        "LEAD",
+        "PAD",
+        "TXTR"
+       ],
+       "parts": [
+        "drums",
+        "bass",
+        "keys",
+        "lead",
+        "pad",
+        "texture"
+       ],
+       "tags": [
+        "",
+        "",
+        "",
+        "",
+        "K1",
+        "K2"
+       ]
+      }
+     ],
+     "h": 140,
+     "y": 50
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        8,
+        0,
+        224,
+        1
+       ]
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "K1-K4 LEVEL   SELECT DRUMS-LEAD   KEY MUTE/SOLO",
+       "x": 8,
+       "y": 8
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "ENV BACK  ARP PARTS   HOME MAIN",
+       "x": 8,
+       "y": 24
+      }
+     ],
+     "h": 44,
+     "y": 196
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "page"
+    },
+    "FX": {
+     "go": "back"
+    },
+    "HOME": {
+     "go": "home"
+    },
+    "K1": {
+     "do": "level",
+     "part": "pad"
+    },
+    "K2": {
+     "do": "level",
+     "part": "texture"
+    },
+    "SELECT": {
+     "do": "page"
+    }
+   },
+   "pages": [
+    "levelsKnobs",
+    "levelsKnobs2"
+   ],
+   "say": [
+    "MIXER, PAGE {page}. ",
+    {
+     "text": "{section}, BAR {bar} OF {bars}",
+     "when": "song"
+    }
+   ],
+   "title": "Mixer: knobs"
+  },
+  "main": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": "song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "after": 8,
+       "color": "HI",
+       "font": "T",
+       "text": "LOOP",
+       "when": [
+        "song",
+        "looping"
+       ],
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": "!song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": "known",
+       "y": 2
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "UNIPORNO",
+       "x": 98,
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        2,
+        2,
+        236,
+        46
+       ],
+       "when": "sel0"
+      },
+      {
+       "color": "SONG",
+       "rect": [
+        2,
+        2,
+        2,
+        46
+       ],
+       "when": "sel0"
+      },
+      {
+       "back": "VINYL",
+       "color": "AMB",
+       "past": "LINE",
+       "record": [
+        0,
+        25,
+        26
+       ],
+       "value": "spin"
+      },
+      {
+       "color": "WHITE",
+       "font": "B",
+       "text": "{chord}",
+       "when": "song",
+       "x": 31,
+       "y": 4
+      },
+      {
+       "color": "HI",
+       "font": "XS",
+       "right": 232,
+       "text": "{key} {mode}",
+       "when": [
+        "song",
+        "!lockSong"
+       ],
+       "y": 4
+      },
+      {
+       "color": "HI",
+       "font": "XS",
+       "right": 220,
+       "text": "{key} {mode}",
+       "when": [
+        "song",
+        "lockSong"
+       ],
+       "y": 4
+      },
+      {
+       "color": "HI",
+       "icon": "lock",
+       "when": "lockSong",
+       "x": 226,
+       "y": 6
+      },
+      {
+       "color": "SONG",
+       "icon": "song",
+       "when": "song",
+       "x": 31,
+       "y": 28
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{map}",
+       "when": "song",
+       "x": 44,
+       "y": 26
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{pending}",
+       "when": "pending",
+       "y": 26
+      },
+      {
+       "color": "WHITE",
+       "font": "B",
+       "text": "{key} {mode}",
+       "when": "ready",
+       "x": 31,
+       "y": 4
+      },
+      {
+       "color": "SONG",
+       "icon": "song",
+       "when": "ready",
+       "x": 31,
+       "y": 28
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{map}",
+       "when": "ready",
+       "x": 44,
+       "y": 26
+      },
+      {
+       "back": "LINE",
+       "color": "AMB",
+       "past": "DIM",
+       "sections": [
+        31,
+        42,
+        201,
+        3
+       ]
+      }
+     ],
+     "h": 50,
+     "y": 16
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        2,
+        0,
+        116,
+        46
+       ],
+       "when": "sel1"
+      },
+      {
+       "color": "DRUMS",
+       "rect": [
+        2,
+        0,
+        2,
+        46
+       ],
+       "when": "sel1"
+      },
+      {
+       "color": "DRUMS",
+       "icon": "drums",
+       "x": 8,
+       "y": 5
+      },
+      {
+       "color": "DRUMS",
+       "font": "T",
+       "text": "DRUMS",
+       "x": 21,
+       "y": 3
+      },
+      {
+       "color": "HI",
+       "icon": "lock",
+       "when": "lockDrums",
+       "x": 106,
+       "y": 4
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "{kit}",
+       "x": 8,
+       "y": 15
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{pattern}",
+       "x": 8,
+       "y": 32
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        122,
+        0,
+        116,
+        46
+       ],
+       "when": "sel2"
+      },
+      {
+       "color": "BASS",
+       "rect": [
+        122,
+        0,
+        2,
+        46
+       ],
+       "when": "sel2"
+      },
+      {
+       "color": "BASS",
+       "icon": "bass",
+       "x": 128,
+       "y": 5
+      },
+      {
+       "color": "BASS",
+       "font": "T",
+       "text": "BASS",
+       "x": 141,
+       "y": 3
+      },
+      {
+       "color": "HI",
+       "icon": "lock",
+       "when": "lockBass",
+       "x": 226,
+       "y": 4
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "{bass}",
+       "x": 128,
+       "y": 15
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        2,
+        48,
+        116,
+        46
+       ],
+       "when": "sel3"
+      },
+      {
+       "color": "COMP",
+       "rect": [
+        2,
+        48,
+        2,
+        46
+       ],
+       "when": "sel3"
+      },
+      {
+       "color": "COMP",
+       "icon": "comp",
+       "x": 8,
+       "y": 53
+      },
+      {
+       "color": "COMP",
+       "font": "T",
+       "text": "ACCOMP",
+       "x": 21,
+       "y": 51
+      },
+      {
+       "color": "HI",
+       "icon": "lock",
+       "when": "lockComp",
+       "x": 106,
+       "y": 52
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "{keys}",
+       "x": 8,
+       "y": 63
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{rhythm}",
+       "x": 8,
+       "y": 80
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        122,
+        48,
+        116,
+        46
+       ],
+       "when": "sel4"
+      },
+      {
+       "color": "LEAD",
+       "rect": [
+        122,
+        48,
+        2,
+        46
+       ],
+       "when": "sel4"
+      },
+      {
+       "color": "LEAD",
+       "icon": "lead",
+       "x": 128,
+       "y": 53
+      },
+      {
+       "color": "LEAD",
+       "font": "T",
+       "text": "LEAD",
+       "x": 141,
+       "y": 51
+      },
+      {
+       "color": "HI",
+       "icon": "lock",
+       "when": "lockLead",
+       "x": 226,
+       "y": 52
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "{lead}",
+       "x": 128,
+       "y": 63
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{leadStyle}",
+       "x": 128,
+       "y": 80
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        2,
+        96,
+        116,
+        46
+       ],
+       "when": "sel5"
+      },
+      {
+       "color": "PAD",
+       "rect": [
+        2,
+        96,
+        2,
+        46
+       ],
+       "when": "sel5"
+      },
+      {
+       "color": "PAD",
+       "icon": "pad",
+       "x": 8,
+       "y": 101
+      },
+      {
+       "color": "PAD",
+       "font": "T",
+       "text": "PAD",
+       "x": 21,
+       "y": 99
+      },
+      {
+       "color": "HI",
+       "icon": "lock",
+       "when": "lockPad",
+       "x": 106,
+       "y": 100
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "{pad}",
+       "x": 8,
+       "y": 111
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        122,
+        96,
+        116,
+        46
+       ],
+       "when": "sel6"
+      },
+      {
+       "color": "TEXTURE",
+       "rect": [
+        122,
+        96,
+        2,
+        46
+       ],
+       "when": "sel6"
+      },
+      {
+       "color": "TEXTURE",
+       "icon": "texture",
+       "x": 128,
+       "y": 101
+      },
+      {
+       "color": "TEXTURE",
+       "font": "T",
+       "text": "TEXTURE",
+       "x": 141,
+       "y": 99
+      },
+      {
+       "color": "HI",
+       "icon": "lock",
+       "when": "lockTexture",
+       "x": 226,
+       "y": 100
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "WORLD {ambience}",
+       "x": 128,
+       "y": 111
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "DUST {dust}  NOISE {noise}",
+       "x": 128,
+       "y": 128
+      }
+     ],
+     "h": 144,
+     "y": 66
+    },
+    {
+     "draw": [
+      {
+       "knobs": {
+        "bar": {
+         "back": "LINE",
+         "color": "AMB",
+         "h": 2,
+         "w": 50,
+         "y": 26
+        },
+        "dx": 58,
+        "label": {
+         "color": "GRAY",
+         "font": "T",
+         "y": 0
+        },
+        "value": {
+         "color": "HI",
+         "font": "XS",
+         "when": "known",
+         "y": 11
+        },
+        "x": 8
+       }
+      }
+     ],
+     "h": 28,
+     "y": 212
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "cursor"
+    },
+    "EDIT": {
+     "go": "cursor"
+    },
+    "HOME": {
+     "go": "now",
+     "root": true
+    },
+    "OCT+": {
+     "by": 1,
+     "byCursor": [
+      null,
+      null,
+      null,
+      "compReg",
+      "leadReg",
+      null,
+      null
+     ],
+     "do": "nudge"
+    },
+    "OCT-": {
+     "by": -1,
+     "byCursor": [
+      null,
+      null,
+      null,
+      "compReg",
+      "leadReg",
+      null,
+      null
+     ],
+     "do": "nudge"
+    },
+    "PRESET": {
+     "byCursor": [
+      null,
+      "drumKit",
+      "bassIns",
+      "compIns",
+      "leadIns",
+      "padIns",
+      null
+     ],
+     "do": "turn",
+     "step": 1,
+     "wrap": true
+    },
+    "SELECT": {
+     "do": "cursor"
+    },
+    "SEQ": {
+     "do": "reroll",
+     "long": {
+      "byCursor": [
+       "song",
+       "drums",
+       "bass",
+       "keys",
+       "lead",
+       "pad",
+       "texture"
+      ],
+      "do": "lock"
+     }
+    }
+   },
+   "knobs": [
+    {
+     "field": "key",
+     "step": 1
+    },
+    {
+     "field": "tempo",
+     "step": 1
+    },
+    {
+     "field": "motion",
+     "step": 5
+    },
+    {
+     "field": "mood",
+     "step": 1
+    }
+   ],
+   "menu": [
+    "pSong",
+    "pDrums",
+    "pBass",
+    "pComp",
+    "pLead",
+    "pPad",
+    "pTexture"
+   ],
+   "say": [
+    {
+     "text": "CHORD {chord}. {section}, BAR {bar} OF {bars}",
+     "when": "song"
+    },
+    {
+     "text": "{idle}",
+     "when": "!song"
+    },
+    {
+     "text": ". {key} {mode}, {tempo} BPM",
+     "when": "ready"
+    },
+    {
+     "text": ". {pending}",
+     "when": "pending"
+    }
+   ],
+   "title": "Main"
+  },
+  "mixer": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": "song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "after": 8,
+       "color": "HI",
+       "font": "T",
+       "text": "LOOP",
+       "when": [
+        "song",
+        "looping"
+       ],
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": "!song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": "known",
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "WHITE",
+       "rect": [
+        2,
+        0,
+        2,
+        26
+       ]
+      },
+      {
+       "color": "WHITE",
+       "font": "B",
+       "text": "PARTS",
+       "x": 10,
+       "y": 4
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "right": 232,
+       "text": "{chord}",
+       "when": [
+        "song",
+        "!pending"
+       ],
+       "y": 5
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{pending}",
+       "when": "pending",
+       "y": 8
+      }
+     ],
+     "h": 28,
+     "y": 18
+    },
+    {
+     "draw": [
+      {
+       "keys": [
+        "F",
+        "G",
+        "A",
+        "B",
+        "C"
+       ],
+       "label": 46,
+       "lanes": [
+        8,
+        0,
+        224,
+        132
+       ],
+       "parts": [
+        "drums",
+        "bass",
+        "keys",
+        "lead",
+        "pad"
+       ],
+       "rowH": 26,
+       "window": 8
+      }
+     ],
+     "h": 132,
+     "y": 50
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        8,
+        0,
+        224,
+        1
+       ]
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "KEY MUTE   HOLD KEY SOLO   ALGO PICK",
+       "x": 8,
+       "y": 8
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "ARP BACK  ENV MIXER   HOME MAIN",
+       "x": 8,
+       "y": 24
+      }
+     ],
+     "h": 44,
+     "y": 196
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "cursor"
+    },
+    "ARP": {
+     "go": "back"
+    },
+    "K1": {
+     "do": "mute"
+    },
+    "K2": {
+     "do": "solo"
+    },
+    "SELECT": {
+     "do": "cursor"
+    }
+   },
+   "lanes": [
+    "drums",
+    "bass",
+    "keys",
+    "lead",
+    "pad"
+   ],
+   "say": [
+    "PARTS. ",
+    {
+     "text": "{section}, BAR {bar} OF {bars}",
+     "when": "song"
+    }
+   ],
+   "title": "Parts"
+  },
+  "now": {
+   "bands": [
+    {
+     "draw": [],
+     "h": 56,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "WHITE",
+       "fit": [
+        122,
+        "B"
+       ],
+       "font": "M",
+       "text": "{map}",
+       "when": "known",
+       "x": 70,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "B",
+       "text": "{key} {mode}",
+       "when": "known",
+       "x": 70,
+       "y": 26
+      },
+      {
+       "color": "WHITE",
+       "font": "B",
+       "text": "{chord}",
+       "when": "song",
+       "x": 70,
+       "y": 44
+      },
+      {
+       "color": "GRAY",
+       "font": "XS",
+       "text": "{section} {bar}/{bars}",
+       "when": "song",
+       "x": 70,
+       "y": 64
+      },
+      {
+       "color": "GRAY",
+       "font": "XS",
+       "text": "{idle}",
+       "when": "!song",
+       "x": 70,
+       "y": 64
+      },
+      {
+       "back": "LINE",
+       "color": "AMB",
+       "past": "DIM",
+       "sections": [
+        70,
+        82,
+        122,
+        3
+       ]
+      },
+      {
+       "color": "HI",
+       "font": "M",
+       "text": "{tempo}",
+       "when": "known",
+       "x": 70,
+       "y": 90
+      },
+      {
+       "after": 4,
+       "color": "GRAY",
+       "font": "XS",
+       "text": "BPM",
+       "when": "known",
+       "y": 98
+      },
+      {
+       "color": "HI",
+       "font": "XS",
+       "text": "{mood}",
+       "when": "known",
+       "x": 70,
+       "y": 113
+      }
+     ],
+     "h": 128,
+     "y": 56
+    },
+    {
+     "draw": [],
+     "h": 56,
+     "y": 184
+    }
+   ],
+   "controls": {
+    "HOME": {
+     "go": "main",
+     "root": true
+    }
+   },
+   "fade": true,
+   "say": [
+    {
+     "text": "{map}. {key} {mode}. ",
+     "when": "known"
+    },
+    {
+     "text": "CHORD {chord}. {section}, BAR {bar} OF {bars}",
+     "when": "song"
+    },
+    {
+     "text": "{idle}",
+     "when": "!song"
+    },
+    {
+     "text": ", {tempo} BPM. MOOD {mood}",
+     "when": "known"
+    }
+   ],
+   "title": "Now playing"
+  },
+  "pBass": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": "song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": "!song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": "known",
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "BASS",
+       "rect": [
+        2,
+        0,
+        2,
+        26
+       ]
+      },
+      {
+       "color": "BASS",
+       "icon": "bass",
+       "x": 10,
+       "y": 9
+      },
+      {
+       "color": "BASS",
+       "font": "B",
+       "text": "BASS",
+       "x": 23,
+       "y": 4
+      },
+      {
+       "after": 8,
+       "color": "GRAY",
+       "font": "T",
+       "text": "{page}",
+       "y": 8
+      },
+      {
+       "color": "HI",
+       "icon": "lockTop",
+       "when": "lockBass",
+       "x": 64,
+       "y": 6
+      },
+      {
+       "color": "HI",
+       "icon": "lockBody",
+       "when": "lockBass",
+       "x": 64,
+       "y": 10
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "right": 232,
+       "text": "{chord}",
+       "when": [
+        "song",
+        "!pending"
+       ],
+       "y": 5
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{pending}",
+       "when": "pending",
+       "y": 8
+      }
+     ],
+     "h": 28,
+     "y": 18
+    },
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K1  INSTRUMENT",
+       "x": 8,
+       "y": 3
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{bassIns}",
+       "x": 8,
+       "y": 14
+      },
+      {
+       "back": "LINE",
+       "color": "BASS",
+       "meter": [
+        8,
+        33,
+        224,
+        2
+       ],
+       "value": "bassInsFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K2  LINE",
+       "x": 8,
+       "y": 39
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{bassLine}",
+       "x": 8,
+       "y": 50
+      },
+      {
+       "back": "LINE",
+       "color": "BASS",
+       "meter": [
+        8,
+        69,
+        224,
+        2
+       ],
+       "value": "bassLineFrac"
+      }
+     ],
+     "h": 144,
+     "y": 48
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        8,
+        0,
+        224,
+        1
+       ]
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "ALGO PART",
+       "x": 8,
+       "y": 8
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "EDIT BACK   HOME MAIN   SEQ RE-ROLL   HOLD LOCK",
+       "x": 8,
+       "y": 24
+      }
+     ],
+     "h": 40,
+     "y": 200
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "part"
+    },
+    "EDIT": {
+     "go": "back"
+    },
+    "PRESET": {
+     "do": "turn",
+     "field": "bassIns",
+     "step": 1
+    },
+    "SEQ": {
+     "do": "reroll",
+     "long": {
+      "do": "lock",
+      "part": "bass"
+     },
+     "part": "bass"
+    }
+   },
+   "knobs": [
+    {
+     "field": "bassIns",
+     "step": 1
+    },
+    {
+     "field": "bassLine",
+     "step": 1
+    }
+   ],
+   "pages": [
+    "pBass"
+   ],
+   "say": [
+    "BASS. INSTRUMENT {bassIns}. LINE {bassLine}.",
+    {
+     "text": " LOCKED.",
+     "when": "lockBass"
+    }
+   ],
+   "title": "Bass"
+  },
+  "pComp": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": "song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": "!song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": "known",
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "COMP",
+       "rect": [
+        2,
+        0,
+        2,
+        26
+       ]
+      },
+      {
+       "color": "COMP",
+       "icon": "comp",
+       "x": 10,
+       "y": 9
+      },
+      {
+       "color": "COMP",
+       "font": "B",
+       "text": "ACCOMP",
+       "x": 23,
+       "y": 4
+      },
+      {
+       "after": 8,
+       "color": "GRAY",
+       "font": "T",
+       "text": "{page}",
+       "y": 8
+      },
+      {
+       "color": "HI",
+       "icon": "lockTop",
+       "when": "lockComp",
+       "x": 86,
+       "y": 6
+      },
+      {
+       "color": "HI",
+       "icon": "lockBody",
+       "when": "lockComp",
+       "x": 86,
+       "y": 10
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "right": 232,
+       "text": "{chord}",
+       "when": [
+        "song",
+        "!pending"
+       ],
+       "y": 5
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{pending}",
+       "when": "pending",
+       "y": 8
+      }
+     ],
+     "h": 28,
+     "y": 18
+    },
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K1  INSTRUMENT",
+       "x": 8,
+       "y": 3
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{compIns}",
+       "x": 8,
+       "y": 14
+      },
+      {
+       "back": "LINE",
+       "color": "COMP",
+       "meter": [
+        8,
+        33,
+        224,
+        2
+       ],
+       "value": "compInsFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K2  RHYTHM",
+       "x": 8,
+       "y": 39
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{compRhythm}",
+       "x": 8,
+       "y": 50
+      },
+      {
+       "back": "LINE",
+       "color": "COMP",
+       "meter": [
+        8,
+        69,
+        224,
+        2
+       ],
+       "value": "compRhythmFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K3  VOICINGS",
+       "x": 8,
+       "y": 75
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{compVoicing}",
+       "x": 8,
+       "y": 86
+      },
+      {
+       "back": "LINE",
+       "color": "COMP",
+       "meter": [
+        8,
+        105,
+        224,
+        2
+       ],
+       "value": "compVoicingFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K4  REGISTER",
+       "x": 8,
+       "y": 111
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{compReg}",
+       "x": 8,
+       "y": 122
+      },
+      {
+       "back": "LINE",
+       "color": "COMP",
+       "meter": [
+        8,
+        141,
+        224,
+        2
+       ],
+       "value": "compRegFrac"
+      }
+     ],
+     "h": 144,
+     "y": 48
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        8,
+        0,
+        224,
+        1
+       ]
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "ALGO PART   SELECT PAGE   OCT REGISTER",
+       "x": 8,
+       "y": 8
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "EDIT BACK   HOME MAIN   SEQ RE-ROLL   HOLD LOCK",
+       "x": 8,
+       "y": 24
+      }
+     ],
+     "h": 40,
+     "y": 200
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "part"
+    },
+    "EDIT": {
+     "go": "back"
+    },
+    "OCT+": {
+     "by": 1,
+     "do": "nudge",
+     "field": "compReg"
+    },
+    "OCT-": {
+     "by": -1,
+     "do": "nudge",
+     "field": "compReg"
+    },
+    "PRESET": {
+     "do": "turn",
+     "field": "compIns",
+     "step": 1
+    },
+    "SELECT": {
+     "do": "page"
+    },
+    "SEQ": {
+     "do": "reroll",
+     "long": {
+      "do": "lock",
+      "part": "keys"
+     },
+     "part": "keys"
+    }
+   },
+   "knobs": [
+    {
+     "field": "compIns",
+     "step": 1
+    },
+    {
+     "field": "compRhythm",
+     "step": 1
+    },
+    {
+     "field": "compVoicing",
+     "step": 1
+    },
+    {
+     "field": "compReg",
+     "step": 1
+    }
+   ],
+   "pages": [
+    "pComp",
+    "pCompMore"
+   ],
+   "say": [
+    "ACCOMP, PAGE {page}. INSTRUMENT {compIns}. RHYTHM {compRhythm}. VOICINGS {compVoicing}. REGISTER {compReg}.",
+    {
+     "text": " LOCKED.",
+     "when": "lockComp"
+    }
+   ],
+   "title": "Accomp"
+  },
+  "pCompMore": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": "song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": "!song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": "known",
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "COMP",
+       "rect": [
+        2,
+        0,
+        2,
+        26
+       ]
+      },
+      {
+       "color": "COMP",
+       "icon": "comp",
+       "x": 10,
+       "y": 9
+      },
+      {
+       "color": "COMP",
+       "font": "B",
+       "text": "ACCOMP",
+       "x": 23,
+       "y": 4
+      },
+      {
+       "after": 8,
+       "color": "GRAY",
+       "font": "T",
+       "text": "{page}",
+       "y": 8
+      },
+      {
+       "color": "HI",
+       "icon": "lockTop",
+       "when": "lockComp",
+       "x": 86,
+       "y": 6
+      },
+      {
+       "color": "HI",
+       "icon": "lockBody",
+       "when": "lockComp",
+       "x": 86,
+       "y": 10
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "right": 232,
+       "text": "{chord}",
+       "when": [
+        "song",
+        "!pending"
+       ],
+       "y": 5
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{pending}",
+       "when": "pending",
+       "y": 8
+      }
+     ],
+     "h": 28,
+     "y": 18
+    },
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K1  STRUM FILL",
+       "x": 8,
+       "y": 3
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{compFill}",
+       "x": 8,
+       "y": 14
+      },
+      {
+       "back": "LINE",
+       "color": "COMP",
+       "meter": [
+        8,
+        33,
+        224,
+        2
+       ],
+       "value": "compFillFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K2  BUSY LEAD THINS",
+       "x": 8,
+       "y": 39
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{compThin}",
+       "x": 8,
+       "y": 50
+      },
+      {
+       "back": "LINE",
+       "color": "COMP",
+       "meter": [
+        8,
+        69,
+        224,
+        2
+       ],
+       "value": "compThinFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K3  OVER A LOW LEAD",
+       "x": 8,
+       "y": 75
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{compWith}",
+       "x": 8,
+       "y": 86
+      },
+      {
+       "back": "LINE",
+       "color": "COMP",
+       "meter": [
+        8,
+        105,
+        224,
+        2
+       ],
+       "value": "compWithFrac"
+      }
+     ],
+     "h": 144,
+     "y": 48
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        8,
+        0,
+        224,
+        1
+       ]
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "ALGO PART   SELECT PAGE   OCT REGISTER",
+       "x": 8,
+       "y": 8
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "EDIT BACK   HOME MAIN   SEQ RE-ROLL   HOLD LOCK",
+       "x": 8,
+       "y": 24
+      }
+     ],
+     "h": 40,
+     "y": 200
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "part"
+    },
+    "EDIT": {
+     "go": "back"
+    },
+    "OCT+": {
+     "by": 1,
+     "do": "nudge",
+     "field": "compReg"
+    },
+    "OCT-": {
+     "by": -1,
+     "do": "nudge",
+     "field": "compReg"
+    },
+    "PRESET": {
+     "do": "turn",
+     "field": "compIns",
+     "step": 1
+    },
+    "SELECT": {
+     "do": "page"
+    },
+    "SEQ": {
+     "do": "reroll",
+     "long": {
+      "do": "lock",
+      "part": "keys"
+     },
+     "part": "keys"
+    }
+   },
+   "knobs": [
+    {
+     "field": "compFill",
+     "step": 1
+    },
+    {
+     "field": "compThin",
+     "step": 1
+    },
+    {
+     "field": "compWith",
+     "step": 1
+    }
+   ],
+   "pages": [
+    "pComp",
+    "pCompMore"
+   ],
+   "say": [
+    "ACCOMP, PAGE {page}. STRUM FILL {compFill}. BUSY LEAD THINS {compThin}. OVER A LOW LEAD {compWith}.",
+    {
+     "text": " LOCKED.",
+     "when": "lockComp"
+    }
+   ],
+   "title": "Accomp: more"
+  },
+  "pDrums": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": "song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": "!song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": "known",
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "DRUMS",
+       "rect": [
+        2,
+        0,
+        2,
+        26
+       ]
+      },
+      {
+       "color": "DRUMS",
+       "icon": "drums",
+       "x": 10,
+       "y": 9
+      },
+      {
+       "color": "DRUMS",
+       "font": "B",
+       "text": "DRUMS",
+       "x": 23,
+       "y": 4
+      },
+      {
+       "after": 8,
+       "color": "GRAY",
+       "font": "T",
+       "text": "{page}",
+       "y": 8
+      },
+      {
+       "color": "HI",
+       "icon": "lockTop",
+       "when": "lockDrums",
+       "x": 94,
+       "y": 6
+      },
+      {
+       "color": "HI",
+       "icon": "lockBody",
+       "when": "lockDrums",
+       "x": 94,
+       "y": 10
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "right": 232,
+       "text": "{chord}",
+       "when": [
+        "song",
+        "!pending"
+       ],
+       "y": 5
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{pending}",
+       "when": "pending",
+       "y": 8
+      }
+     ],
+     "h": 28,
+     "y": 18
+    },
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K1  KIT",
+       "x": 8,
+       "y": 3
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{drumKit}",
+       "x": 8,
+       "y": 14
+      },
+      {
+       "back": "LINE",
+       "color": "DRUMS",
+       "meter": [
+        8,
+        33,
+        224,
+        2
+       ],
+       "value": "drumKitFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K2  PATTERN",
+       "x": 8,
+       "y": 39
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{drumPattern}",
+       "x": 8,
+       "y": 50
+      },
+      {
+       "back": "LINE",
+       "color": "DRUMS",
+       "meter": [
+        8,
+        69,
+        224,
+        2
+       ],
+       "value": "drumPatternFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K3  KICK",
+       "x": 8,
+       "y": 75
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{drumKick}",
+       "x": 8,
+       "y": 86
+      },
+      {
+       "back": "LINE",
+       "color": "DRUMS",
+       "meter": [
+        8,
+        105,
+        224,
+        2
+       ],
+       "value": "drumKickFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K4  RIDE",
+       "x": 8,
+       "y": 111
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{drumRide}",
+       "x": 8,
+       "y": 122
+      },
+      {
+       "back": "LINE",
+       "color": "DRUMS",
+       "meter": [
+        8,
+        141,
+        224,
+        2
+       ],
+       "value": "drumRideFrac"
+      }
+     ],
+     "h": 144,
+     "y": 48
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        8,
+        0,
+        224,
+        1
+       ]
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "ALGO PART   SELECT PAGE",
+       "x": 8,
+       "y": 8
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "EDIT BACK   HOME MAIN   SEQ RE-ROLL   HOLD LOCK",
+       "x": 8,
+       "y": 24
+      }
+     ],
+     "h": 40,
+     "y": 200
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "part"
+    },
+    "EDIT": {
+     "go": "back"
+    },
+    "PRESET": {
+     "do": "turn",
+     "field": "drumKit",
+     "step": 1
+    },
+    "SELECT": {
+     "do": "page"
+    },
+    "SEQ": {
+     "do": "reroll",
+     "long": {
+      "do": "lock",
+      "part": "drums"
+     },
+     "part": "drums"
+    }
+   },
+   "knobs": [
+    {
+     "field": "drumKit",
+     "step": 1
+    },
+    {
+     "field": "drumPattern",
+     "step": 1
+    },
+    {
+     "field": "drumKick",
+     "step": 1
+    },
+    {
+     "field": "drumRide",
+     "step": 1
+    }
+   ],
+   "pages": [
+    "pDrums",
+    "pDrumsMore"
+   ],
+   "say": [
+    "DRUMS, PAGE {page}. KIT {drumKit}. PATTERN {drumPattern}. KICK {drumKick}. RIDE {drumRide}.",
+    {
+     "text": " LOCKED.",
+     "when": "lockDrums"
+    }
+   ],
+   "title": "Drums"
+  },
+  "pDrumsMore": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": "song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": "!song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": "known",
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "DRUMS",
+       "rect": [
+        2,
+        0,
+        2,
+        26
+       ]
+      },
+      {
+       "color": "DRUMS",
+       "icon": "drums",
+       "x": 10,
+       "y": 9
+      },
+      {
+       "color": "DRUMS",
+       "font": "B",
+       "text": "DRUMS",
+       "x": 23,
+       "y": 4
+      },
+      {
+       "after": 8,
+       "color": "GRAY",
+       "font": "T",
+       "text": "{page}",
+       "y": 8
+      },
+      {
+       "color": "HI",
+       "icon": "lockTop",
+       "when": "lockDrums",
+       "x": 94,
+       "y": 6
+      },
+      {
+       "color": "HI",
+       "icon": "lockBody",
+       "when": "lockDrums",
+       "x": 94,
+       "y": 10
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "right": 232,
+       "text": "{chord}",
+       "when": [
+        "song",
+        "!pending"
+       ],
+       "y": 5
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{pending}",
+       "when": "pending",
+       "y": 8
+      }
+     ],
+     "h": 28,
+     "y": 18
+    },
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K1  VARIATION",
+       "x": 8,
+       "y": 3
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{drumVar}",
+       "x": 8,
+       "y": 14
+      },
+      {
+       "back": "LINE",
+       "color": "DRUMS",
+       "meter": [
+        8,
+        33,
+        224,
+        2
+       ],
+       "value": "drumVarFrac"
+      }
+     ],
+     "h": 144,
+     "y": 48
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        8,
+        0,
+        224,
+        1
+       ]
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "ALGO PART   SELECT PAGE",
+       "x": 8,
+       "y": 8
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "EDIT BACK   HOME MAIN   SEQ RE-ROLL   HOLD LOCK",
+       "x": 8,
+       "y": 24
+      }
+     ],
+     "h": 40,
+     "y": 200
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "part"
+    },
+    "EDIT": {
+     "go": "back"
+    },
+    "PRESET": {
+     "do": "turn",
+     "field": "drumKit",
+     "step": 1
+    },
+    "SELECT": {
+     "do": "page"
+    },
+    "SEQ": {
+     "do": "reroll",
+     "long": {
+      "do": "lock",
+      "part": "drums"
+     },
+     "part": "drums"
+    }
+   },
+   "knobs": [
+    {
+     "field": "drumVar",
+     "step": 1
+    }
+   ],
+   "pages": [
+    "pDrums",
+    "pDrumsMore"
+   ],
+   "say": [
+    "DRUMS, PAGE {page}. VARIATION {drumVar}.",
+    {
+     "text": " LOCKED.",
+     "when": "lockDrums"
+    }
+   ],
+   "title": "Drums: more"
+  },
+  "pLead": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": "song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": "!song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": "known",
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "LEAD",
+       "rect": [
+        2,
+        0,
+        2,
+        26
+       ]
+      },
+      {
+       "color": "LEAD",
+       "icon": "lead",
+       "x": 10,
+       "y": 9
+      },
+      {
+       "color": "LEAD",
+       "font": "B",
+       "text": "LEAD",
+       "x": 23,
+       "y": 4
+      },
+      {
+       "after": 8,
+       "color": "GRAY",
+       "font": "T",
+       "text": "{page}",
+       "y": 8
+      },
+      {
+       "color": "HI",
+       "icon": "lockTop",
+       "when": "lockLead",
+       "x": 85,
+       "y": 6
+      },
+      {
+       "color": "HI",
+       "icon": "lockBody",
+       "when": "lockLead",
+       "x": 85,
+       "y": 10
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "right": 232,
+       "text": "{chord}",
+       "when": [
+        "song",
+        "!pending"
+       ],
+       "y": 5
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{pending}",
+       "when": "pending",
+       "y": 8
+      }
+     ],
+     "h": 28,
+     "y": 18
+    },
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K1  INSTRUMENT",
+       "x": 8,
+       "y": 3
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{leadIns}",
+       "x": 8,
+       "y": 14
+      },
+      {
+       "back": "LINE",
+       "color": "LEAD",
+       "meter": [
+        8,
+        33,
+        224,
+        2
+       ],
+       "value": "leadInsFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K2  STYLE",
+       "x": 8,
+       "y": 39
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{leadStyleSet}",
+       "x": 8,
+       "y": 50
+      },
+      {
+       "back": "LINE",
+       "color": "LEAD",
+       "meter": [
+        8,
+        69,
+        224,
+        2
+       ],
+       "value": "leadStyleSetFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K3  PHRASE",
+       "x": 8,
+       "y": 75
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{leadPhrase}",
+       "x": 8,
+       "y": 86
+      },
+      {
+       "back": "LINE",
+       "color": "LEAD",
+       "meter": [
+        8,
+        105,
+        224,
+        2
+       ],
+       "value": "leadPhraseFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K4  REGISTER",
+       "x": 8,
+       "y": 111
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{leadReg}",
+       "x": 8,
+       "y": 122
+      },
+      {
+       "back": "LINE",
+       "color": "LEAD",
+       "meter": [
+        8,
+        141,
+        224,
+        2
+       ],
+       "value": "leadRegFrac"
+      }
+     ],
+     "h": 144,
+     "y": 48
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        8,
+        0,
+        224,
+        1
+       ]
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "ALGO PART   SELECT PAGE   OCT REGISTER",
+       "x": 8,
+       "y": 8
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "EDIT BACK   HOME MAIN   SEQ RE-ROLL   HOLD LOCK",
+       "x": 8,
+       "y": 24
+      }
+     ],
+     "h": 40,
+     "y": 200
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "part"
+    },
+    "EDIT": {
+     "go": "back"
+    },
+    "OCT+": {
+     "by": 1,
+     "do": "nudge",
+     "field": "leadReg"
+    },
+    "OCT-": {
+     "by": -1,
+     "do": "nudge",
+     "field": "leadReg"
+    },
+    "PRESET": {
+     "do": "turn",
+     "field": "leadIns",
+     "step": 1
+    },
+    "SELECT": {
+     "do": "page"
+    },
+    "SEQ": {
+     "do": "reroll",
+     "long": {
+      "do": "lock",
+      "part": "lead"
+     },
+     "part": "lead"
+    }
+   },
+   "knobs": [
+    {
+     "field": "leadIns",
+     "step": 1
+    },
+    {
+     "field": "leadStyleSet",
+     "step": 1
+    },
+    {
+     "field": "leadPhrase",
+     "step": 1
+    },
+    {
+     "field": "leadReg",
+     "step": 1
+    }
+   ],
+   "pages": [
+    "pLead",
+    "pLeadMore"
+   ],
+   "say": [
+    "LEAD, PAGE {page}. INSTRUMENT {leadIns}. STYLE {leadStyleSet}. PHRASE {leadPhrase}. REGISTER {leadReg}.",
+    {
+     "text": " LOCKED.",
+     "when": "lockLead"
+    }
+   ],
+   "title": "Lead"
+  },
+  "pLeadMore": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": "song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": "!song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": "known",
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "LEAD",
+       "rect": [
+        2,
+        0,
+        2,
+        26
+       ]
+      },
+      {
+       "color": "LEAD",
+       "icon": "lead",
+       "x": 10,
+       "y": 9
+      },
+      {
+       "color": "LEAD",
+       "font": "B",
+       "text": "LEAD",
+       "x": 23,
+       "y": 4
+      },
+      {
+       "after": 8,
+       "color": "GRAY",
+       "font": "T",
+       "text": "{page}",
+       "y": 8
+      },
+      {
+       "color": "HI",
+       "icon": "lockTop",
+       "when": "lockLead",
+       "x": 85,
+       "y": 6
+      },
+      {
+       "color": "HI",
+       "icon": "lockBody",
+       "when": "lockLead",
+       "x": 85,
+       "y": 10
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "right": 232,
+       "text": "{chord}",
+       "when": [
+        "song",
+        "!pending"
+       ],
+       "y": 5
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{pending}",
+       "when": "pending",
+       "y": 8
+      }
+     ],
+     "h": 28,
+     "y": 18
+    },
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K1  LOOP",
+       "x": 8,
+       "y": 3
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{leadLoopSet}",
+       "x": 8,
+       "y": 14
+      },
+      {
+       "back": "LINE",
+       "color": "LEAD",
+       "meter": [
+        8,
+        33,
+        224,
+        2
+       ],
+       "value": "leadLoopSetFrac"
+      }
+     ],
+     "h": 144,
+     "y": 48
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        8,
+        0,
+        224,
+        1
+       ]
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "ALGO PART   SELECT PAGE   OCT REGISTER",
+       "x": 8,
+       "y": 8
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "EDIT BACK   HOME MAIN   SEQ RE-ROLL   HOLD LOCK",
+       "x": 8,
+       "y": 24
+      }
+     ],
+     "h": 40,
+     "y": 200
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "part"
+    },
+    "EDIT": {
+     "go": "back"
+    },
+    "OCT+": {
+     "by": 1,
+     "do": "nudge",
+     "field": "leadReg"
+    },
+    "OCT-": {
+     "by": -1,
+     "do": "nudge",
+     "field": "leadReg"
+    },
+    "PRESET": {
+     "do": "turn",
+     "field": "leadIns",
+     "step": 1
+    },
+    "SELECT": {
+     "do": "page"
+    },
+    "SEQ": {
+     "do": "reroll",
+     "long": {
+      "do": "lock",
+      "part": "lead"
+     },
+     "part": "lead"
+    }
+   },
+   "knobs": [
+    {
+     "field": "leadLoopSet",
+     "step": 1
+    }
+   ],
+   "pages": [
+    "pLead",
+    "pLeadMore"
+   ],
+   "say": [
+    "LEAD, PAGE {page}. LOOP {leadLoopSet}.",
+    {
+     "text": " LOCKED.",
+     "when": "lockLead"
+    }
+   ],
+   "title": "Lead: more"
+  },
+  "pPad": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": "song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": "!song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": "known",
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "PAD",
+       "rect": [
+        2,
+        0,
+        2,
+        26
+       ]
+      },
+      {
+       "color": "PAD",
+       "icon": "pad",
+       "x": 10,
+       "y": 9
+      },
+      {
+       "color": "PAD",
+       "font": "B",
+       "text": "PAD",
+       "x": 23,
+       "y": 4
+      },
+      {
+       "after": 8,
+       "color": "GRAY",
+       "font": "T",
+       "text": "{page}",
+       "y": 8
+      },
+      {
+       "color": "HI",
+       "icon": "lockTop",
+       "when": "lockPad",
+       "x": 56,
+       "y": 6
+      },
+      {
+       "color": "HI",
+       "icon": "lockBody",
+       "when": "lockPad",
+       "x": 56,
+       "y": 10
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "right": 232,
+       "text": "{chord}",
+       "when": [
+        "song",
+        "!pending"
+       ],
+       "y": 5
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{pending}",
+       "when": "pending",
+       "y": 8
+      }
+     ],
+     "h": 28,
+     "y": 18
+    },
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K1  INSTRUMENT",
+       "x": 8,
+       "y": 3
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{padIns}",
+       "x": 8,
+       "y": 14
+      },
+      {
+       "back": "LINE",
+       "color": "PAD",
+       "meter": [
+        8,
+        33,
+        224,
+        2
+       ],
+       "value": "padInsFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K2  ON/OFF",
+       "x": 8,
+       "y": 39
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{padOnSet}",
+       "x": 8,
+       "y": 50
+      },
+      {
+       "back": "LINE",
+       "color": "PAD",
+       "meter": [
+        8,
+        69,
+        224,
+        2
+       ],
+       "value": "padOnSetFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K3  PLACE",
+       "x": 8,
+       "y": 75
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{padPlaceSet}",
+       "x": 8,
+       "y": 86
+      },
+      {
+       "back": "LINE",
+       "color": "PAD",
+       "meter": [
+        8,
+        105,
+        224,
+        2
+       ],
+       "value": "padPlaceSetFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K4  NOTES",
+       "x": 8,
+       "y": 111
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{padNotes}",
+       "x": 8,
+       "y": 122
+      },
+      {
+       "back": "LINE",
+       "color": "PAD",
+       "meter": [
+        8,
+        141,
+        224,
+        2
+       ],
+       "value": "padNotesFrac"
+      }
+     ],
+     "h": 144,
+     "y": 48
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        8,
+        0,
+        224,
+        1
+       ]
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "ALGO PART",
+       "x": 8,
+       "y": 8
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "EDIT BACK   HOME MAIN   SEQ RE-ROLL   HOLD LOCK",
+       "x": 8,
+       "y": 24
+      }
+     ],
+     "h": 40,
+     "y": 200
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "part"
+    },
+    "EDIT": {
+     "go": "back"
+    },
+    "PRESET": {
+     "do": "turn",
+     "field": "padIns",
+     "step": 1
+    },
+    "SEQ": {
+     "do": "reroll",
+     "long": {
+      "do": "lock",
+      "part": "pad"
+     },
+     "part": "pad"
+    }
+   },
+   "knobs": [
+    {
+     "field": "padIns",
+     "step": 1
+    },
+    {
+     "field": "padOnSet",
+     "step": 1
+    },
+    {
+     "field": "padPlaceSet",
+     "step": 1
+    },
+    {
+     "field": "padNotes",
+     "step": 1
+    }
+   ],
+   "pages": [
+    "pPad"
+   ],
+   "say": [
+    "PAD. INSTRUMENT {padIns}. ON/OFF {padOnSet}. PLACE {padPlaceSet}. NOTES {padNotes}.",
+    {
+     "text": " LOCKED.",
+     "when": "lockPad"
+    }
+   ],
+   "title": "Pad"
+  },
+  "pSong": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": [
+        "song",
+        "!msg"
+       ],
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": [
+        "!song",
+        "!msg"
+       ],
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": [
+        "known",
+        "!msg"
+       ],
+       "y": 2
+      },
+      {
+       "color": "WHITE",
+       "font": "T",
+       "text": "{msg0}",
+       "when": "msg",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "after": 6,
+       "color": "HI",
+       "font": "T",
+       "text": "{msg1}",
+       "when": "msg",
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "SONG",
+       "rect": [
+        2,
+        0,
+        2,
+        26
+       ]
+      },
+      {
+       "color": "SONG",
+       "icon": "song",
+       "x": 10,
+       "y": 9
+      },
+      {
+       "color": "SONG",
+       "font": "B",
+       "text": "SONG",
+       "x": 23,
+       "y": 4
+      },
+      {
+       "after": 8,
+       "color": "GRAY",
+       "font": "T",
+       "text": "{page}",
+       "y": 8
+      },
+      {
+       "color": "HI",
+       "icon": "lockTop",
+       "when": "lockSong",
+       "x": 86,
+       "y": 6
+      },
+      {
+       "color": "HI",
+       "icon": "lockBody",
+       "when": "lockSong",
+       "x": 86,
+       "y": 10
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "right": 232,
+       "text": "{chord}",
+       "when": [
+        "song",
+        "!pending"
+       ],
+       "y": 5
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{pending}",
+       "when": "pending",
+       "y": 8
+      }
+     ],
+     "h": 28,
+     "y": 18
+    },
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K1  KEY",
+       "x": 8,
+       "y": 3
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{key}",
+       "x": 8,
+       "y": 14
+      },
+      {
+       "back": "LINE",
+       "color": "SONG",
+       "meter": [
+        8,
+        33,
+        224,
+        2
+       ],
+       "value": "keyFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K2  SCALE",
+       "x": 8,
+       "y": 39
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{mode}",
+       "x": 8,
+       "y": 50
+      },
+      {
+       "back": "LINE",
+       "color": "SONG",
+       "meter": [
+        8,
+        69,
+        224,
+        2
+       ],
+       "value": "modeFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K3  TEMPO",
+       "x": 8,
+       "y": 75
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{tempo}",
+       "x": 8,
+       "y": 86
+      },
+      {
+       "back": "LINE",
+       "color": "SONG",
+       "meter": [
+        8,
+        105,
+        224,
+        2
+       ],
+       "value": "tempoFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K4  MOOD",
+       "x": 8,
+       "y": 111
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{mood}",
+       "x": 8,
+       "y": 122
+      },
+      {
+       "back": "LINE",
+       "color": "SONG",
+       "meter": [
+        8,
+        141,
+        224,
+        2
+       ],
+       "value": "moodFrac"
+      }
+     ],
+     "h": 144,
+     "y": 48
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        8,
+        0,
+        224,
+        1
+       ]
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "ALGO PART   SELECT PAGE   SAVE   REC SAVED",
+       "x": 8,
+       "y": 8
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "EDIT BACK   HOME MAIN   SEQ NEW SONG   HOLD LOCK",
+       "x": 8,
+       "y": 24
+      }
+     ],
+     "h": 40,
+     "y": 200
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "part"
+    },
+    "EDIT": {
+     "go": "back"
+    },
+    "REC": {
+     "go": "saved"
+    },
+    "SAVE": {
+     "do": "save",
+     "long": {
+      "do": "readout"
+     }
+    },
+    "SELECT": {
+     "do": "page"
+    },
+    "SEQ": {
+     "do": "reroll",
+     "long": {
+      "do": "lock",
+      "part": "song"
+     }
+    }
+   },
+   "knobs": [
+    {
+     "field": "key",
+     "step": 1
+    },
+    {
+     "field": "mode",
+     "step": 1
+    },
+    {
+     "field": "tempo",
+     "step": 1
+    },
+    {
+     "field": "mood",
+     "step": 1
+    }
+   ],
+   "pages": [
+    "pSong",
+    "pSongMore",
+    "pSong3"
+   ],
+   "say": [
+    "SONG, PAGE {page}. KEY {key}. SCALE {mode}. TEMPO {tempo}. MOOD {mood}.",
+    {
+     "text": " LOCKED.",
+     "when": "lockSong"
+    }
+   ],
+   "title": "Song"
+  },
+  "pSong3": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": [
+        "song",
+        "!msg"
+       ],
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": [
+        "!song",
+        "!msg"
+       ],
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": [
+        "known",
+        "!msg"
+       ],
+       "y": 2
+      },
+      {
+       "color": "WHITE",
+       "font": "T",
+       "text": "{msg0}",
+       "when": "msg",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "after": 6,
+       "color": "HI",
+       "font": "T",
+       "text": "{msg1}",
+       "when": "msg",
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "SONG",
+       "rect": [
+        2,
+        0,
+        2,
+        26
+       ]
+      },
+      {
+       "color": "SONG",
+       "icon": "song",
+       "x": 10,
+       "y": 9
+      },
+      {
+       "color": "SONG",
+       "font": "B",
+       "text": "SONG",
+       "x": 23,
+       "y": 4
+      },
+      {
+       "after": 8,
+       "color": "GRAY",
+       "font": "T",
+       "text": "{page}",
+       "y": 8
+      },
+      {
+       "color": "HI",
+       "icon": "lockTop",
+       "when": "lockSong",
+       "x": 86,
+       "y": 6
+      },
+      {
+       "color": "HI",
+       "icon": "lockBody",
+       "when": "lockSong",
+       "x": 86,
+       "y": 10
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "right": 232,
+       "text": "{chord}",
+       "when": [
+        "song",
+        "!pending"
+       ],
+       "y": 5
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{pending}",
+       "when": "pending",
+       "y": 8
+      }
+     ],
+     "h": 28,
+     "y": 18
+    },
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K1  CHORD COLOR",
+       "x": 8,
+       "y": 3
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{songColor}",
+       "x": 8,
+       "y": 14
+      },
+      {
+       "back": "LINE",
+       "color": "SONG",
+       "meter": [
+        8,
+        33,
+        224,
+        2
+       ],
+       "value": "songColorFrac"
+      }
+     ],
+     "h": 144,
+     "y": 48
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        8,
+        0,
+        224,
+        1
+       ]
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "ALGO PART   SELECT PAGE   SAVE   REC SAVED",
+       "x": 8,
+       "y": 8
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "EDIT BACK   HOME MAIN   SEQ NEW SONG   HOLD LOCK",
+       "x": 8,
+       "y": 24
+      }
+     ],
+     "h": 40,
+     "y": 200
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "part"
+    },
+    "EDIT": {
+     "go": "back"
+    },
+    "REC": {
+     "go": "saved"
+    },
+    "SAVE": {
+     "do": "save",
+     "long": {
+      "do": "readout"
+     }
+    },
+    "SELECT": {
+     "do": "page"
+    },
+    "SEQ": {
+     "do": "reroll",
+     "long": {
+      "do": "lock",
+      "part": "song"
+     }
+    }
+   },
+   "knobs": [
+    {
+     "field": "songColor",
+     "step": 1
+    }
+   ],
+   "pages": [
+    "pSong",
+    "pSongMore",
+    "pSong3"
+   ],
+   "say": [
+    "SONG, PAGE {page}. CHORD COLOR {songColor}.",
+    {
+     "text": " LOCKED.",
+     "when": "lockSong"
+    }
+   ],
+   "title": "Song: color"
+  },
+  "pSongMore": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": [
+        "song",
+        "!msg"
+       ],
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": [
+        "!song",
+        "!msg"
+       ],
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": [
+        "known",
+        "!msg"
+       ],
+       "y": 2
+      },
+      {
+       "color": "WHITE",
+       "font": "T",
+       "text": "{msg0}",
+       "when": "msg",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "after": 6,
+       "color": "HI",
+       "font": "T",
+       "text": "{msg1}",
+       "when": "msg",
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "SONG",
+       "rect": [
+        2,
+        0,
+        2,
+        26
+       ]
+      },
+      {
+       "color": "SONG",
+       "icon": "song",
+       "x": 10,
+       "y": 9
+      },
+      {
+       "color": "SONG",
+       "font": "B",
+       "text": "SONG",
+       "x": 23,
+       "y": 4
+      },
+      {
+       "after": 8,
+       "color": "GRAY",
+       "font": "T",
+       "text": "{page}",
+       "y": 8
+      },
+      {
+       "color": "HI",
+       "icon": "lockTop",
+       "when": "lockSong",
+       "x": 86,
+       "y": 6
+      },
+      {
+       "color": "HI",
+       "icon": "lockBody",
+       "when": "lockSong",
+       "x": 86,
+       "y": 10
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "right": 232,
+       "text": "{chord}",
+       "when": [
+        "song",
+        "!pending"
+       ],
+       "y": 5
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{pending}",
+       "when": "pending",
+       "y": 8
+      }
+     ],
+     "h": 28,
+     "y": 18
+    },
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K1  MOTION",
+       "x": 8,
+       "y": 3
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{motion}",
+       "x": 8,
+       "y": 14
+      },
+      {
+       "back": "LINE",
+       "color": "SONG",
+       "meter": [
+        8,
+        33,
+        224,
+        2
+       ],
+       "value": "motionFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K2  SWING",
+       "x": 8,
+       "y": 39
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{songSwing}",
+       "x": 8,
+       "y": 50
+      },
+      {
+       "back": "LINE",
+       "color": "SONG",
+       "meter": [
+        8,
+        69,
+        224,
+        2
+       ],
+       "value": "songSwingFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K3  LAYOUT",
+       "x": 8,
+       "y": 75
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{songMap}",
+       "x": 8,
+       "y": 86
+      },
+      {
+       "back": "LINE",
+       "color": "SONG",
+       "meter": [
+        8,
+        105,
+        224,
+        2
+       ],
+       "value": "songMapFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K4  CHORDS",
+       "x": 8,
+       "y": 111
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{songProg}",
+       "x": 8,
+       "y": 122
+      },
+      {
+       "back": "LINE",
+       "color": "SONG",
+       "meter": [
+        8,
+        141,
+        224,
+        2
+       ],
+       "value": "songProgFrac"
+      }
+     ],
+     "h": 144,
+     "y": 48
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        8,
+        0,
+        224,
+        1
+       ]
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "ALGO PART   SELECT PAGE   SAVE   REC SAVED",
+       "x": 8,
+       "y": 8
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "EDIT BACK   HOME MAIN   SEQ NEW SONG   HOLD LOCK",
+       "x": 8,
+       "y": 24
+      }
+     ],
+     "h": 40,
+     "y": 200
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "part"
+    },
+    "EDIT": {
+     "go": "back"
+    },
+    "REC": {
+     "go": "saved"
+    },
+    "SAVE": {
+     "do": "save",
+     "long": {
+      "do": "readout"
+     }
+    },
+    "SELECT": {
+     "do": "page"
+    },
+    "SEQ": {
+     "do": "reroll",
+     "long": {
+      "do": "lock",
+      "part": "song"
+     }
+    }
+   },
+   "knobs": [
+    {
+     "field": "motion",
+     "step": 1
+    },
+    {
+     "field": "songSwing",
+     "step": 1
+    },
+    {
+     "field": "songMap",
+     "step": 1
+    },
+    {
+     "field": "songProg",
+     "step": 1
+    }
+   ],
+   "pages": [
+    "pSong",
+    "pSongMore",
+    "pSong3"
+   ],
+   "say": [
+    "SONG, PAGE {page}. MOTION {motion}. SWING {songSwing}. LAYOUT {songMap}. CHORDS {songProg}.",
+    {
+     "text": " LOCKED.",
+     "when": "lockSong"
+    }
+   ],
+   "title": "Song: more"
+  },
+  "pTexture": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": "song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": "!song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": "known",
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "TEXTURE",
+       "rect": [
+        2,
+        0,
+        2,
+        26
+       ]
+      },
+      {
+       "color": "TEXTURE",
+       "icon": "texture",
+       "x": 10,
+       "y": 9
+      },
+      {
+       "color": "TEXTURE",
+       "font": "B",
+       "text": "TEXTURE",
+       "x": 23,
+       "y": 4
+      },
+      {
+       "after": 8,
+       "color": "GRAY",
+       "font": "T",
+       "text": "{page}",
+       "y": 8
+      },
+      {
+       "color": "HI",
+       "icon": "lockTop",
+       "when": "lockTexture",
+       "x": 87,
+       "y": 6
+      },
+      {
+       "color": "HI",
+       "icon": "lockBody",
+       "when": "lockTexture",
+       "x": 87,
+       "y": 10
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "right": 232,
+       "text": "{chord}",
+       "when": [
+        "song",
+        "!pending"
+       ],
+       "y": 5
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{pending}",
+       "when": "pending",
+       "y": 8
+      }
+     ],
+     "h": 28,
+     "y": 18
+    },
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K1  DUST",
+       "x": 8,
+       "y": 3
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{texDust}",
+       "x": 8,
+       "y": 14
+      },
+      {
+       "back": "LINE",
+       "color": "TEXTURE",
+       "meter": [
+        8,
+        33,
+        224,
+        2
+       ],
+       "value": "texDustFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K2  NOISE",
+       "x": 8,
+       "y": 39
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{texNoise}",
+       "x": 8,
+       "y": 50
+      },
+      {
+       "back": "LINE",
+       "color": "TEXTURE",
+       "meter": [
+        8,
+        69,
+        224,
+        2
+       ],
+       "value": "texNoiseFrac"
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "K3  AMBIENCE",
+       "x": 8,
+       "y": 75
+      },
+      {
+       "arrows": true,
+       "color": "WHITE",
+       "font": "B",
+       "text": "{texAmb}",
+       "x": 8,
+       "y": 86
+      },
+      {
+       "back": "LINE",
+       "color": "TEXTURE",
+       "meter": [
+        8,
+        105,
+        224,
+        2
+       ],
+       "value": "texAmbFrac"
+      }
+     ],
+     "h": 144,
+     "y": 48
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        8,
+        0,
+        224,
+        1
+       ]
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "ALGO PART",
+       "x": 8,
+       "y": 8
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "EDIT BACK   HOME MAIN   HOLD SEQ LOCK",
+       "x": 8,
+       "y": 24
+      }
+     ],
+     "h": 40,
+     "y": 200
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "part"
+    },
+    "EDIT": {
+     "go": "back"
+    },
+    "SEQ": {
+     "do": "reroll",
+     "long": {
+      "do": "lock",
+      "part": "texture"
+     },
+     "part": "texture"
+    }
+   },
+   "knobs": [
+    {
+     "field": "texDust",
+     "step": 1
+    },
+    {
+     "field": "texNoise",
+     "step": 1
+    },
+    {
+     "field": "texAmb",
+     "step": 1
+    }
+   ],
+   "pages": [
+    "pTexture"
+   ],
+   "say": [
+    "TEXTURE. DUST {texDust}. NOISE {texNoise}. AMBIENCE {texAmb}.",
+    {
+     "text": " LOCKED.",
+     "when": "lockTexture"
+    }
+   ],
+   "title": "Texture"
+  },
+  "prefs": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": "song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": "!song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": "known",
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "WHITE",
+       "rect": [
+        2,
+        0,
+        2,
+        26
+       ]
+      },
+      {
+       "color": "WHITE",
+       "font": "B",
+       "text": "SETTINGS",
+       "x": 10,
+       "y": 4
+      }
+     ],
+     "h": 28,
+     "y": 18
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        2,
+        0,
+        236,
+        20
+       ],
+       "when": "sel0"
+      },
+      {
+       "color": "AMB",
+       "rect": [
+        2,
+        0,
+        2,
+        20
+       ],
+       "when": "sel0"
+      },
+      {
+       "color": "WHITE",
+       "font": "T",
+       "text": "THEME",
+       "x": 8,
+       "y": 6
+      },
+      {
+       "color": "HI",
+       "font": "XS",
+       "right": 232,
+       "text": "{theme}",
+       "y": 4
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        2,
+        22,
+        236,
+        20
+       ],
+       "when": "sel1"
+      },
+      {
+       "color": "AMB",
+       "rect": [
+        2,
+        22,
+        2,
+        20
+       ],
+       "when": "sel1"
+      },
+      {
+       "color": "WHITE",
+       "font": "T",
+       "text": "BASS SATURATION",
+       "x": 8,
+       "y": 28
+      },
+      {
+       "color": "HI",
+       "font": "XS",
+       "right": 232,
+       "text": "{bassSat}",
+       "y": 26
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        2,
+        44,
+        236,
+        20
+       ],
+       "when": "sel2"
+      },
+      {
+       "color": "AMB",
+       "rect": [
+        2,
+        44,
+        2,
+        20
+       ],
+       "when": "sel2"
+      },
+      {
+       "color": "WHITE",
+       "font": "T",
+       "text": "HOME SCREEN",
+       "x": 8,
+       "y": 50
+      },
+      {
+       "color": "HI",
+       "font": "XS",
+       "right": 232,
+       "text": "{homeScreen}",
+       "y": 48
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        2,
+        66,
+        236,
+        20
+       ],
+       "when": "sel3"
+      },
+      {
+       "color": "AMB",
+       "rect": [
+        2,
+        66,
+        2,
+        20
+       ],
+       "when": "sel3"
+      },
+      {
+       "color": "WHITE",
+       "font": "T",
+       "text": "NEXT SEED",
+       "x": 8,
+       "y": 72
+      },
+      {
+       "color": "HI",
+       "font": "XS",
+       "right": 232,
+       "text": "{seedNext}",
+       "y": 70
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        2,
+        88,
+        236,
+        20
+       ],
+       "when": "sel4"
+      },
+      {
+       "color": "AMB",
+       "rect": [
+        2,
+        88,
+        2,
+        20
+       ],
+       "when": "sel4"
+      },
+      {
+       "color": "WHITE",
+       "font": "T",
+       "text": "KEEP MIX",
+       "x": 8,
+       "y": 94
+      },
+      {
+       "color": "HI",
+       "font": "XS",
+       "right": 232,
+       "text": "{keepMix}",
+       "y": 92
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "THIS SONG",
+       "x": 8,
+       "y": 116
+      },
+      {
+       "color": "DIM",
+       "font": "XS",
+       "right": 232,
+       "text": "{seedNow}",
+       "y": 114
+      }
+     ],
+     "h": 146,
+     "y": 50
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        8,
+        0,
+        224,
+        1
+       ]
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "SELECT PICK   K1-K4 CHANGE",
+       "x": 8,
+       "y": 8
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "GLO BACK   HOME MAIN",
+       "x": 8,
+       "y": 24
+      }
+     ],
+     "h": 44,
+     "y": 196
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "cursor"
+    },
+    "GLO": {
+     "go": "back"
+    },
+    "K1": {
+     "byCursor": [
+      "theme",
+      "bassSat",
+      "homeScreen",
+      "seed",
+      "keepMix"
+     ],
+     "do": "setting"
+    },
+    "K2": {
+     "byCursor": [
+      "theme",
+      "bassSat",
+      "homeScreen",
+      "seed",
+      "keepMix"
+     ],
+     "do": "setting"
+    },
+    "K3": {
+     "byCursor": [
+      "theme",
+      "bassSat",
+      "homeScreen",
+      "seed",
+      "keepMix"
+     ],
+     "do": "setting"
+    },
+    "K4": {
+     "byCursor": [
+      "theme",
+      "bassSat",
+      "homeScreen",
+      "seed",
+      "keepMix"
+     ],
+     "do": "setting"
+    },
+    "PRESET": {
+     "do": "cursor"
+    },
+    "SELECT": {
+     "do": "cursor"
+    }
+   },
+   "placeholder": true,
+   "rows": 5,
+   "say": [
+    "SETTINGS. THEME {theme}. BASS SATURATION {bassSat}. HOME SCREEN {homeScreen}. NEXT SEED {seedNext}. KEEP MIX {keepMix}. THIS SONG {seedNow}"
+   ],
+   "title": "Settings (theme, bass saturation, home screen, seed, keep mix)"
+  },
+  "saved": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": [
+        "song",
+        "!msg"
+       ],
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": [
+        "!song",
+        "!msg"
+       ],
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": [
+        "known",
+        "!msg"
+       ],
+       "y": 2
+      },
+      {
+       "color": "WHITE",
+       "font": "T",
+       "text": "{msg0}",
+       "when": "msg",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "after": 6,
+       "color": "HI",
+       "font": "T",
+       "text": "{msg1}",
+       "when": "msg",
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "SONG",
+       "rect": [
+        2,
+        0,
+        2,
+        26
+       ]
+      },
+      {
+       "color": "SONG",
+       "icon": "song",
+       "x": 10,
+       "y": 9
+      },
+      {
+       "color": "SONG",
+       "font": "B",
+       "text": "SAVED",
+       "x": 23,
+       "y": 4
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "right": 232,
+       "text": "{map}",
+       "when": "known",
+       "y": 5
+      }
+     ],
+     "h": 36,
+     "y": 18
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        4,
+        0,
+        232,
+        17
+       ],
+       "when": "sel0"
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "{slot0Num}",
+       "when": "slot0Num",
+       "x": 12,
+       "y": 3
+      },
+      {
+       "color": "DIM",
+       "font": "XS",
+       "text": "EMPTY",
+       "when": "slot0Empty",
+       "x": 30,
+       "y": 1
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "{slot0}",
+       "x": 30,
+       "y": 1
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "right": 232,
+       "text": "{slot0Info}",
+       "y": 3
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        4,
+        18,
+        232,
+        17
+       ],
+       "when": "sel1"
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "{slot1Num}",
+       "when": "slot1Num",
+       "x": 12,
+       "y": 21
+      },
+      {
+       "color": "DIM",
+       "font": "XS",
+       "text": "EMPTY",
+       "when": "slot1Empty",
+       "x": 30,
+       "y": 19
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "{slot1}",
+       "x": 30,
+       "y": 19
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "right": 232,
+       "text": "{slot1Info}",
+       "y": 21
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        4,
+        36,
+        232,
+        17
+       ],
+       "when": "sel2"
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "{slot2Num}",
+       "when": "slot2Num",
+       "x": 12,
+       "y": 39
+      },
+      {
+       "color": "DIM",
+       "font": "XS",
+       "text": "EMPTY",
+       "when": "slot2Empty",
+       "x": 30,
+       "y": 37
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "{slot2}",
+       "x": 30,
+       "y": 37
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "right": 232,
+       "text": "{slot2Info}",
+       "y": 39
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        4,
+        54,
+        232,
+        17
+       ],
+       "when": "sel3"
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "{slot3Num}",
+       "when": "slot3Num",
+       "x": 12,
+       "y": 57
+      },
+      {
+       "color": "DIM",
+       "font": "XS",
+       "text": "EMPTY",
+       "when": "slot3Empty",
+       "x": 30,
+       "y": 55
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "{slot3}",
+       "x": 30,
+       "y": 55
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "right": 232,
+       "text": "{slot3Info}",
+       "y": 57
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        4,
+        72,
+        232,
+        17
+       ],
+       "when": "sel4"
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "{slot4Num}",
+       "when": "slot4Num",
+       "x": 12,
+       "y": 75
+      },
+      {
+       "color": "DIM",
+       "font": "XS",
+       "text": "EMPTY",
+       "when": "slot4Empty",
+       "x": 30,
+       "y": 73
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "{slot4}",
+       "x": 30,
+       "y": 73
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "right": 232,
+       "text": "{slot4Info}",
+       "y": 75
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        4,
+        90,
+        232,
+        17
+       ],
+       "when": "sel5"
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "{slot5Num}",
+       "when": "slot5Num",
+       "x": 12,
+       "y": 93
+      },
+      {
+       "color": "DIM",
+       "font": "XS",
+       "text": "EMPTY",
+       "when": "slot5Empty",
+       "x": 30,
+       "y": 91
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "{slot5}",
+       "x": 30,
+       "y": 91
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "right": 232,
+       "text": "{slot5Info}",
+       "y": 93
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        4,
+        108,
+        232,
+        17
+       ],
+       "when": "sel6"
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "{slot6Num}",
+       "when": "slot6Num",
+       "x": 12,
+       "y": 111
+      },
+      {
+       "color": "DIM",
+       "font": "XS",
+       "text": "EMPTY",
+       "when": "slot6Empty",
+       "x": 30,
+       "y": 109
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "{slot6}",
+       "x": 30,
+       "y": 109
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "right": 232,
+       "text": "{slot6Info}",
+       "y": 111
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{slotRange}",
+       "when": "slotRange",
+       "x": 12,
+       "y": 130
+      }
+     ],
+     "h": 144,
+     "y": 56
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        8,
+        0,
+        224,
+        1
+       ]
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "EDIT LOAD   SAVE SAVE HERE   HOLD SAVE DELETE",
+       "x": 8,
+       "y": 8
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "ALGO PICK   REC BACK   HOME MAIN",
+       "x": 8,
+       "y": 24
+      }
+     ],
+     "h": 40,
+     "y": 200
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "cursor"
+    },
+    "EDIT": {
+     "do": "recall"
+    },
+    "REC": {
+     "go": "back"
+    },
+    "SAVE": {
+     "do": "save",
+     "long": {
+      "do": "erase"
+     }
+    },
+    "SELECT": {
+     "do": "cursor"
+    }
+   },
+   "list": "saved",
+   "rows": 7,
+   "say": [
+    "SAVED SONGS",
+    {
+     "text": ", {slotRange}",
+     "when": "slotRange"
+    }
+   ],
+   "title": "Saved songs"
+  },
+  "sections": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{section}  {bar}/{bars}",
+       "when": "song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "after": 8,
+       "color": "HI",
+       "font": "T",
+       "text": "LOOP",
+       "when": [
+        "song",
+        "looping"
+       ],
+       "y": 2
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{idle}",
+       "when": "!song",
+       "x": 8,
+       "y": 2
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{tempo} BPM",
+       "when": "known",
+       "y": 2
+      }
+     ],
+     "h": 16,
+     "y": 0
+    },
+    {
+     "draw": [
+      {
+       "color": "SONG",
+       "rect": [
+        2,
+        0,
+        2,
+        26
+       ]
+      },
+      {
+       "color": "SONG",
+       "icon": "song",
+       "x": 10,
+       "y": 9
+      },
+      {
+       "color": "SONG",
+       "font": "B",
+       "text": "SECTIONS",
+       "x": 23,
+       "y": 4
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "right": 232,
+       "text": "{map}",
+       "when": [
+        "song",
+        "!pending"
+       ],
+       "y": 5
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "right": 232,
+       "text": "{pending}",
+       "when": "pending",
+       "y": 8
+      },
+      {
+       "back": "LINE",
+       "color": "AMB",
+       "past": "DIM",
+       "sections": [
+        8,
+        31,
+        224,
+        3
+       ]
+      }
+     ],
+     "h": 36,
+     "y": 18
+    },
+    {
+     "draw": [
+      {
+       "color": "LINE",
+       "rect": [
+        4,
+        0,
+        232,
+        17
+       ],
+       "when": "sel0"
+      },
+      {
+       "color": "SONG",
+       "rect": [
+        4,
+        0,
+        2,
+        17
+       ],
+       "when": "sec0Now"
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "{sec0Key}",
+       "when": "sec0",
+       "x": 12,
+       "y": 3
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "text": "{sec0Key}",
+       "when": "sec0Now",
+       "x": 12,
+       "y": 3
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "{sec0}",
+       "when": "sec0",
+       "x": 26,
+       "y": 1
+      },
+      {
+       "after": 8,
+       "color": "AMB",
+       "font": "T",
+       "text": "PLAYING",
+       "when": "sec0Now",
+       "y": 3
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "right": 232,
+       "text": "{sec0Bars} BARS",
+       "when": "sec0",
+       "y": 3
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        4,
+        18,
+        232,
+        17
+       ],
+       "when": "sel1"
+      },
+      {
+       "color": "SONG",
+       "rect": [
+        4,
+        18,
+        2,
+        17
+       ],
+       "when": "sec1Now"
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "{sec1Key}",
+       "when": "sec1",
+       "x": 12,
+       "y": 21
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "text": "{sec1Key}",
+       "when": "sec1Now",
+       "x": 12,
+       "y": 21
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "{sec1}",
+       "when": "sec1",
+       "x": 26,
+       "y": 19
+      },
+      {
+       "after": 8,
+       "color": "AMB",
+       "font": "T",
+       "text": "PLAYING",
+       "when": "sec1Now",
+       "y": 21
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "right": 232,
+       "text": "{sec1Bars} BARS",
+       "when": "sec1",
+       "y": 21
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        4,
+        36,
+        232,
+        17
+       ],
+       "when": "sel2"
+      },
+      {
+       "color": "SONG",
+       "rect": [
+        4,
+        36,
+        2,
+        17
+       ],
+       "when": "sec2Now"
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "{sec2Key}",
+       "when": "sec2",
+       "x": 12,
+       "y": 39
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "text": "{sec2Key}",
+       "when": "sec2Now",
+       "x": 12,
+       "y": 39
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "{sec2}",
+       "when": "sec2",
+       "x": 26,
+       "y": 37
+      },
+      {
+       "after": 8,
+       "color": "AMB",
+       "font": "T",
+       "text": "PLAYING",
+       "when": "sec2Now",
+       "y": 39
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "right": 232,
+       "text": "{sec2Bars} BARS",
+       "when": "sec2",
+       "y": 39
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        4,
+        54,
+        232,
+        17
+       ],
+       "when": "sel3"
+      },
+      {
+       "color": "SONG",
+       "rect": [
+        4,
+        54,
+        2,
+        17
+       ],
+       "when": "sec3Now"
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "{sec3Key}",
+       "when": "sec3",
+       "x": 12,
+       "y": 57
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "text": "{sec3Key}",
+       "when": "sec3Now",
+       "x": 12,
+       "y": 57
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "{sec3}",
+       "when": "sec3",
+       "x": 26,
+       "y": 55
+      },
+      {
+       "after": 8,
+       "color": "AMB",
+       "font": "T",
+       "text": "PLAYING",
+       "when": "sec3Now",
+       "y": 57
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "right": 232,
+       "text": "{sec3Bars} BARS",
+       "when": "sec3",
+       "y": 57
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        4,
+        72,
+        232,
+        17
+       ],
+       "when": "sel4"
+      },
+      {
+       "color": "SONG",
+       "rect": [
+        4,
+        72,
+        2,
+        17
+       ],
+       "when": "sec4Now"
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "{sec4Key}",
+       "when": "sec4",
+       "x": 12,
+       "y": 75
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "text": "{sec4Key}",
+       "when": "sec4Now",
+       "x": 12,
+       "y": 75
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "{sec4}",
+       "when": "sec4",
+       "x": 26,
+       "y": 73
+      },
+      {
+       "after": 8,
+       "color": "AMB",
+       "font": "T",
+       "text": "PLAYING",
+       "when": "sec4Now",
+       "y": 75
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "right": 232,
+       "text": "{sec4Bars} BARS",
+       "when": "sec4",
+       "y": 75
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        4,
+        90,
+        232,
+        17
+       ],
+       "when": "sel5"
+      },
+      {
+       "color": "SONG",
+       "rect": [
+        4,
+        90,
+        2,
+        17
+       ],
+       "when": "sec5Now"
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "{sec5Key}",
+       "when": "sec5",
+       "x": 12,
+       "y": 93
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "text": "{sec5Key}",
+       "when": "sec5Now",
+       "x": 12,
+       "y": 93
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "{sec5}",
+       "when": "sec5",
+       "x": 26,
+       "y": 91
+      },
+      {
+       "after": 8,
+       "color": "AMB",
+       "font": "T",
+       "text": "PLAYING",
+       "when": "sec5Now",
+       "y": 93
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "right": 232,
+       "text": "{sec5Bars} BARS",
+       "when": "sec5",
+       "y": 93
+      },
+      {
+       "color": "LINE",
+       "rect": [
+        4,
+        108,
+        232,
+        17
+       ],
+       "when": "sel6"
+      },
+      {
+       "color": "SONG",
+       "rect": [
+        4,
+        108,
+        2,
+        17
+       ],
+       "when": "sec6Now"
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "text": "{sec6Key}",
+       "when": "sec6",
+       "x": 12,
+       "y": 111
+      },
+      {
+       "color": "HI",
+       "font": "T",
+       "text": "{sec6Key}",
+       "when": "sec6Now",
+       "x": 12,
+       "y": 111
+      },
+      {
+       "color": "WHITE",
+       "font": "XS",
+       "text": "{sec6}",
+       "when": "sec6",
+       "x": 26,
+       "y": 109
+      },
+      {
+       "after": 8,
+       "color": "AMB",
+       "font": "T",
+       "text": "PLAYING",
+       "when": "sec6Now",
+       "y": 111
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "right": 232,
+       "text": "{sec6Bars} BARS",
+       "when": "sec6",
+       "y": 111
+      },
+      {
+       "color": "GRAY",
+       "font": "T",
+       "text": "{secRange}",
+       "when": "secRange",
+       "x": 12,
+       "y": 130
+      },
+      {
+       "color": "DIM",
+       "font": "T",
+       "right": 232,
+       "text": "EDIT: GO THERE   SEL: BACK",
+       "y": 130
+      }
+     ],
+     "h": 144,
+     "y": 56
+    },
+    {
+     "draw": [
+      {
+       "knobs": {
+        "dx": 62,
+        "label": {
+         "color": "GRAY",
+         "font": "T",
+         "y": 0
+        },
+        "value": {
+         "color": "HI",
+         "font": "XS",
+         "when": "song",
+         "y": 11
+        },
+        "x": 8
+       }
+      }
+     ],
+     "h": 38,
+     "y": 202
+    }
+   ],
+   "controls": {
+    "ALGO": {
+     "do": "cursor"
+    },
+    "EDIT": {
+     "do": "jump"
+    },
+    "KEY0": {
+     "do": "jump",
+     "i": 0
+    },
+    "KEY11": {
+     "do": "jump",
+     "i": 6
+    },
+    "KEY12": {
+     "do": "jump",
+     "i": 7
+    },
+    "KEY14": {
+     "do": "jump",
+     "i": 8
+    },
+    "KEY16": {
+     "do": "jump",
+     "i": 9
+    },
+    "KEY2": {
+     "do": "jump",
+     "i": 1
+    },
+    "KEY4": {
+     "do": "jump",
+     "i": 2
+    },
+    "KEY6": {
+     "do": "jump",
+     "i": 3
+    },
+    "KEY7": {
+     "do": "jump",
+     "i": 4
+    },
+    "KEY9": {
+     "do": "jump",
+     "i": 5
+    },
+    "SEL": {
+     "go": "back"
+    },
+    "SELECT": {
+     "do": "cursor"
+    }
+   },
+   "keyLeds": {
+    "sections": [
+     0,
+     2,
+     4,
+     6,
+     7,
+     9,
+     11,
+     12,
+     14,
+     16
+    ]
+   },
+   "knobs": [
+    {
+     "field": "loop",
+     "step": 1
+    },
+    {
+     "field": "endless",
+     "step": 1
+    },
+    {
+     "field": "move",
+     "step": 1
+    }
+   ],
+   "list": "sections",
+   "rows": 7,
+   "say": [
+    "SECTIONS. {section}, BAR {bar} OF {bars}",
+    {
+     "text": ", LOOPING",
+     "when": "looping"
+    }
+   ],
+   "title": "Sections"
+  },
+  "splash": {
+   "bands": [
+    {
+     "draw": [
+      {
+       "color": "WHITE",
+       "font": "L",
+       "text": "UNIPORNO",
+       "x": 56,
+       "y": 34
+      },
+      {
+       "color": "AMB",
+       "rect": [
+        44,
+        72,
+        152,
+        2
+       ]
+      }
+     ],
+     "h": 88,
+     "y": 0
+    },
+    {
+     "draw": [],
+     "h": 96,
+     "y": 88
+    },
+    {
+     "draw": [
+      {
+       "color": "GRAY",
+       "font": "XS",
+       "text": "Generative",
+       "x": 64,
+       "y": 8
+      },
+      {
+       "after": 6,
+       "color": "GRAY",
+       "font": "XS",
+       "text": "JUNGLE",
+       "y": 8
+      }
+     ],
+     "h": 56,
+     "y": 184
+    }
+   ],
+   "fade": true,
+   "say": [
+    "{APP}"
+   ],
+   "title": "Splash"
+  }
+ }
+}

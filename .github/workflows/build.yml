@@ -1,0 +1,140 @@
+# Builds the UniPorno firmware (.fwsc, installable on an FM-1) on GitHub's machines, which can reach JieLi's
+# toolchain server. Also builds the host simulator and runs the DUB and basic scenarios.
+# Result: Actions tab > the run > "Artifacts" > uniporno-firmware.
+# The GitHub release "UniPorno X.Y.Z", tag vX.Y.Z, carries uniporno-X.Y.Z.fwsc (a release build, identity FM-1_96 + XXYYZZ).
+# A tag vX.Y.Z pushed makes that version. To change the major.minor, put it in VERSION (e.g. 1.1.0).
+# Every run (a push to main, or Run workflow on any branch) makes the next patch number after the highest tag of the same
+# major.minor (VERSION says which): v1.0.3 exists, the next run makes v1.0.4. Nothing is committed back.
+name: Build firmware
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+concurrency:
+  group: uniporno-build-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      # The version of this build: the highest release tag with the same major.minor as VERSION, plus one patch (VERSION
+      # only gives the major.minor, and the patch if there is no tag yet). It no longer depends on VERSION being bumped and
+      # committed, on the branch the run is on, or on what a file upload left in VERSION. A pushed tag vX.Y.Z is its own version.
+      - name: Version
+        run: |
+          set -e
+          BASE=$(tr -d ' \n' < VERSION)
+          if ! [[ "$BASE" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Invalid VERSION format: $BASE"
+            exit 1
+          fi
+          case "$GITHUB_REF" in
+            refs/tags/v*)
+              V="${GITHUB_REF#refs/tags/v}"
+              ;;
+            *)
+              MM="${BASE%.*}"
+              git fetch --tags --quiet origin || true
+              LAST=$(git tag -l "v${MM}.*" | sed 's/^v//' | sort -V | tail -1)
+              if [ -z "$LAST" ]; then
+                V="$BASE"
+              else
+                NEXT="${LAST%.*}.$(( ${LAST##*.} + 1 ))"
+                V=$(printf '%s\n%s\n' "$BASE" "$NEXT" | sort -V | tail -1)
+              fi
+              ;;
+          esac
+          echo "VERSION_NEW=$V" >> "$GITHUB_ENV"
+          echo "::notice title=Version::UniPorno $V (last tag: ${LAST:-none})"
+
+      - name: Tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q libtinfo5 libncurses5 xz-utils libraqm0
+          pip install -q Pillow fonttools
+
+      - name: Host simulator and scenarios
+        run: |
+          set -e
+          ./build.sh --host
+          mkdir -p app/build/scenarios
+          app/build/host/uniporno_host tests/scenarios/dub.vnl app/build/scenarios
+          app/build/host/uniporno_host tests/scenarios/basic.vnl app/build/scenarios
+
+      - name: JieLi toolchain
+        run: base/tools/get_toolchain.sh "$HOME/.jieli"
+
+      - name: AC79 SDK (the three files the package needs)
+        run: |
+          set -x
+          SDK="$HOME/.jieli/ac79-sdk"
+          TAG=AC79NN_SDK_V1.2.1_2023-12-13
+
+          if [ -x base/bsp/tools/get_sdk.sh ] && base/bsp/tools/get_sdk.sh "$SDK"; then exit 0; fi
+          rm -rf "$SDK"
+
+          if git clone --depth 1 --branch "$TAG" --filter=blob:none --sparse https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK.git "$SDK" \
+             && git -C "$SDK" sparse-checkout set cpu/wl82/tools; then :; else
+            rm -rf "$SDK"
+            git clone --depth 1 --branch "$TAG" https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK.git "$SDK"
+          fi
+
+          cd "$SDK"
+          echo "4e3b4c220dc96641cb5a723f41e68ce41d5261ae9434bb33fbd7f2c59976ded4  cpu/wl82/tools/uboot.boot" | sha256sum -c -
+          echo "276579954f076886a6a7694f65dc71c034a63a2c204b76749065c0ac7b010d1b  cpu/wl82/tools/cfg_tool.bin" | sha256sum -c -
+          echo "41167491bffed4651750719c973d2758adeb9021a5670d02d6a53c85ed80ea7d  cpu/wl82/tools/cfg/eq_cfg_hw.bin" | sha256sum -c -
+
+      - name: Firmware (dev build)
+        run: |
+          export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/.jieli/ac79-sdk"
+          set -o pipefail
+
+          if ! ./build.sh 2>&1 | tee build.log; then
+            grep -nE "error|Error|ERROR|undefined|overflow|exceed|check|fail" build.log | head -60 > errs.txt || true
+            echo "::error title=build (errors)::$(sed 's/%/%25/g' errs.txt | awk '{printf "%s%%0A", $0}')"
+            echo "::error title=build (tail)::$(tail -40 build.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+            exit 1
+          fi
+
+          echo "::notice title=build (summary)::$(tail -30 build.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+
+      - name: Release build and GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V="$VERSION_NEW"
+
+          export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/.jieli/ac79-sdk"
+          ./build.sh --release "$V"
+
+          if gh release view "v$V" >/dev/null 2>&1; then
+            echo "::warning title=release::v$V already exists: no new release (delete it or its tag to rebuild it)"
+          else
+            gh release create "v$V" "app/build/uniporno-$V.fwsc" \
+              --title "UniPorno $V" \
+              --target "$GITHUB_SHA" \
+              --notes "UniPorno by DRAG0N $V (a fork of DUB/VNL, itself VNL-1 by pianomansam with the FX section of GIO-1): a generative ambient jungle and intelligent D&B groovebox. An amen-style break, a deep bass, evolving pads and an ambience of its own (rain, pond, forest, jungle, city, factory) play by themselves; K1 cutoff, K2 resonance, K3 complexity and K4 world openness steer them (a part's key held aims K1 and K2 at that part). Install the .fwsc with the FM-1 Firmware Hub or the web installer (Chrome or Edge, the FM-1 connected by USB). The sample bank stays as it is."
+            echo "::notice title=release::UniPorno $V released"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: uniporno-firmware-${{ env.VERSION_NEW }}
+          path: |
+            app/build/*.fwsc
+            app/build/*.bin
+            app/build/scenarios/*.png
+          if-no-files-found: warn

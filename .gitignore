@@ -1,0 +1,10 @@
+build/
+ref/
+.DS_Store
+__pycache__/
+*.o
+.venv/
+.superpowers/
+workbench/samples/*.f32
+/firmware.json
+/backups/

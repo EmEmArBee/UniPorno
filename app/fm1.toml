@@ -1,0 +1,31 @@
+# UniPorno's build settings (from VNL-1's) (fm1-base's tools/build.py: ./build.sh)
+name = "uniporno"                # the build's files: uniporno.fwsc, uniporno-X.Y.fwsc, uniporno_host
+title = "UniPorno"              # the name people see
+id_prefix = "FM-1_96"          # dev FM-1_9600, releases FM-1_96XXYYZZ (taken: 0 default, 6 CTL-1, 7 AMB-1, 8 dub, 11 template, 13 Radio, 22 VNL-1, 58 GIO-1, 94 BLOPY, 95 DUB/VNL; 96 chosen by us: check it is free)
+usb_manufacturer = "DRAG0N"
+usb_product = "UniPorno FM-1"
+include = ["song", "engine", "host", "ui", "drums"]   # the song engine, the voices, the simulator's score writer, the screens
+o2 = ["song/*.c", "song/leads/*.c", "engine/*.c", "drums/*.c", "drums/fomajam/*.c", "host/*.c"]   # compiled apart at -O2 (the app's DSP; host/ is empty on the device)
+device_include = ["inc"]       # the firmware's <string.h> (the toolchain is freestanding)
+words = "words.tsv"
+font_trim = true               # fm1-base's font packing: each glyph its lit box, Huffman-coded (the same pixels;
+font_pack = true               # about 43 KB less flash than unpacked, 6 KB less than our old run-length packing)
+ble = false                    # no radio: neither target (lo-fi, dub) needs it; saves ~130 KB flash
+ble_central = false
+audio_ahead = true             # a block rendered ahead (fm1-base): a render may run up to two halves long without a
+                               # drop (a new song's first notes, 6.0-6.6 ms of a 5.8 ms block on the FM-1); 2 KiB RAM, 5.8 ms latency
+backup = true                  # the saved songs and the home over USB (base/web/backup, tools/fm1_backup.py): OBJ_SETTINGS, OBJ_SONGS
+backup_ext = "vnl1songs"
+backup_holds = "the saved songs and the home screen"
+# the site and firmware hubs (fm1-base tools/make_site.py, firmware.json; ours: tools/site.sh)
+tagline = "A Generative Ambient Jungle & Intelligent D&B flavoured groovebox for the M-VAVE FM-1"
+repo = "https://github.com/EmEmArBee/fm1-DUBVNL"   # (change it if the fork is named otherwise)
+licence = "GPL-3.0-only"        # the binary's (the GPL-3.0-only drum engines); the source is GPL-3.0-or-later (README)
+credits = "Built on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments); drum engines from FOMAJAM and Optimist (GPL-3.0-only); reverb and chorus adapted from Mutable Instruments Rings by Emilie Gillet (MIT, Copyright 2014 Emilie Gillet; notice in LICENSES/MIT.txt)."
+author = "DRAG0N (built on VNL-1 by pianomansam)"
+description = "UniPorno writes and plays endless ambient jungle and intelligent drum & bass on the FM-1: an amen-style break, a deep bass, huge evolving synth pads and an ambience of its own (rain, pond, forest, jungle, city, factory), all by itself. Steer it with four macro knobs (K1 cutoff, K2 resonance, K3 complexity, K4 world openness) and the mutes; a part's key held aims K1 and K2 at that part alone. Sampled piano, guitars, cello, harp and room kits sit in a sample bank beside the firmware."
+tags = ["generative", "groovebox"]
+site = "https://emembarbee.github.io/fm1-DUBVNL/"
+install = "https://emembarbee.github.io/fm1-DUBVNL/install/"
+install_app = "web/install_app.js"   # the installer writes the sample bank after the firmware (tools/site.sh puts it beside the package)
+screenshot = "app/site/img/nowplaying.png"

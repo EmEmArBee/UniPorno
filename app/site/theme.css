@@ -1,0 +1,49 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+   VNL-1's site in the device's colors: base/device/gfx.c's GARNET palette (app.h APP_PALETTE 12u). tools/site.sh
+   puts this in every page fm1-base's tools/make_site.py writes (the front page, the manual, the installer), after
+   their own styles, so it wins. Contrast on the background #180008 (WCAG AA wants 4.5:1 for text):
+     blush #fbe8e3 17.0:1 (body text), coral #ff7a59 7.9:1 (links, underlined; the skip link's background under
+     #180008 text), rose #c99aa0 8.3:1 (secondary text), bright coral #ffad8f 11.2:1 (hover, focus; 8.9:1 on the
+     hover tint), butter #ffd166 14.0:1 (errors, apart from coral); on the code and callout tile #2c0412 the lowest is
+     5.6:1 (coral on the tile's hover tint). The rule #a01046 (2.6:1) draws rules and borders only, never text. */
+:root, :root:not([data-theme="light"]), :root[data-theme] {
+  /* the palette: background, its five steps, white (blush) */
+  --vnl-bg: #180008; --vnl-tile: #2c0412; --vnl-rule: #a01046; --vnl-label: #c99aa0;
+  --vnl-accent: #ff7a59; --vnl-hi: #ffad8f; --vnl-text: #fbe8e3;
+  /* the manual and the front page (base/tools/manual_html.py) */
+  --paper: var(--vnl-bg); --sheet: var(--vnl-tile); --rule: var(--vnl-rule); --ink: var(--vnl-text);
+  --muted: var(--vnl-label); --hot: var(--vnl-accent); --hot-t: rgba(255, 122, 89, .16); --cool: var(--vnl-accent);
+  --cool-t: var(--vnl-tile); --hot-ink: var(--vnl-hi);
+  /* the installer (base/web/installer.html) */
+  --bg: var(--vnl-bg); --fg: var(--vnl-text); --dim: var(--vnl-label); --accent: var(--vnl-accent);
+  --on-accent: var(--vnl-bg); --bad: #ffd166; --focus: var(--vnl-hi);
+  color-scheme: dark;
+}
+body { background: var(--vnl-bg); color: var(--vnl-text); }
+a { color: var(--vnl-accent); text-decoration-color: currentColor; }
+a:hover { color: var(--vnl-hi); }
+:focus-visible { outline-color: var(--vnl-hi); }
+/* the manual and the front page: coral where the device puts it, rules in the device's rule step */
+.page h1 { color: var(--vnl-hi); }
+.page h2 { border-top: 1px solid var(--vnl-rule); }
+.page th { border-bottom-color: var(--vnl-rule); }
+.page .site { border-bottom-color: var(--vnl-accent); }
+.page .site .home, .page a.home { color: var(--vnl-hi); }
+.page .site nav a { color: var(--vnl-text); text-decoration-color: var(--vnl-accent); }
+.page .site nav a:hover { color: var(--vnl-hi); }
+.page .site nav a[aria-current] { color: var(--vnl-hi); }
+.page main > a.home { color: var(--vnl-label); }
+.page figure.shot img { box-shadow: 0 0 0 1px var(--vnl-rule); }
+.skip { background: var(--vnl-accent); color: var(--vnl-bg); }
+/* the installer: the log's and the text box's borders in the rule step */
+#log { border-color: var(--vnl-rule); }
+textarea { border-color: var(--vnl-rule); }
+button.plain { border-color: var(--vnl-label); }
+dialog { background: var(--vnl-tile); }
+/* a YouTube video (tools/site.sh: {{YOUTUBE id title}} in landing.md): full width, 16:9 */
+.video { margin: 1em 0 1.5em; }
+.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px;
+                box-shadow: 0 0 0 1px var(--vnl-rule); }
+/* VNL-1's copyright and license line (tools/site.sh), at the foot of every page */
+.vnl-foot { max-width: 46rem; margin: 3em auto 0; padding: 1em 16px 2em; border-top: 1px solid var(--vnl-rule);
+  color: var(--vnl-label); font-size: .85em; text-align: center; }

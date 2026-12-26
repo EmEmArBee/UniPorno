@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
+<score-partwise version="4.0">
+  <work><work-title>Drums 4: half time</work-title></work>
+  <identification>
+    <encoding><software>VNL-1 tools/patterns/export.py</software></encoding>
+    <miscellaneous><miscellaneous-field name="vnl1">{"family":"drums","id":"4","status":"approved","pattern_family":"PF_HALFTIME","hit":["0x0041","0x0100","0x5555","0x0000","0x0000","0x0000"],"ghost":["0x0400","0x1000","0xAAAA","0x0000","0x0000","0x0000"],"half_time":1,"poly3":0,"src":"lofi-midi-arrangements.md 3.4, Online Sequencer half-time snare + recurring kick","two_bar":0,"hit_b":["0x0000","0x0000","0x0000","0x0000","0x0000","0x0000"],"ghost_b":["0x0000","0x0000","0x0000","0x0000","0x0000","0x0000"],"busy":0}</miscellaneous-field></miscellaneous>
+  </identification>
+  <part-list>
+    <score-part id="P1">
+      <part-name>Drums</part-name>
+      <score-instrument id="P1-I37"><instrument-name>Kick</instrument-name></score-instrument>
+      <score-instrument id="P1-I39"><instrument-name>Snare</instrument-name></score-instrument>
+      <score-instrument id="P1-I43"><instrument-name>Closed hat</instrument-name></score-instrument>
+      <score-instrument id="P1-I47"><instrument-name>Open hat</instrument-name></score-instrument>
+      <score-instrument id="P1-I71"><instrument-name>Shaker</instrument-name></score-instrument>
+      <score-instrument id="P1-I38"><instrument-name>Rim</instrument-name></score-instrument>
+      <midi-instrument id="P1-I37"><midi-channel>10</midi-channel><midi-unpitched>37</midi-unpitched></midi-instrument>
+      <midi-instrument id="P1-I39"><midi-channel>10</midi-channel><midi-unpitched>39</midi-unpitched></midi-instrument>
+      <midi-instrument id="P1-I43"><midi-channel>10</midi-channel><midi-unpitched>43</midi-unpitched></midi-instrument>
+      <midi-instrument id="P1-I47"><midi-channel>10</midi-channel><midi-unpitched>47</midi-unpitched></midi-instrument>
+      <midi-instrument id="P1-I71"><midi-channel>10</midi-channel><midi-unpitched>71</midi-unpitched></midi-instrument>
+      <midi-instrument id="P1-I38"><midi-channel>10</midi-channel><midi-unpitched>38</midi-unpitched></midi-instrument>
+    </score-part>
+  </part-list>
+  <part id="P1">
+    <measure number="1">
+      <attributes><divisions>4</divisions><key><fifths>0</fifths></key><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>percussion</sign><line>2</line></clef></attributes>
+      <direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>85</per-minute></metronome></direction-type><sound tempo="85"/></direction>
+      <note dynamics="100.00"><unpitched><display-step>F</display-step><display-octave>4</display-octave></unpitched><duration>1</duration><instrument id="P1-I37"/><voice>1</voice><type>16th</type></note>
+      <note dynamics="100.00"><chord/><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead>x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead parentheses="yes">x</notehead></note>
+      <note dynamics="100.00"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead>x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead parentheses="yes">x</notehead></note>
+      <note dynamics="100.00"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead>x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead parentheses="yes">x</notehead></note>
+      <note dynamics="100.00"><unpitched><display-step>F</display-step><display-octave>4</display-octave></unpitched><duration>1</duration><instrument id="P1-I37"/><voice>1</voice><type>16th</type></note>
+      <note dynamics="100.00"><chord/><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead>x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead parentheses="yes">x</notehead></note>
+      <note dynamics="100.00"><unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I39"/><voice>1</voice><type>16th</type></note>
+      <note dynamics="100.00"><chord/><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead>x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead parentheses="yes">x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>F</display-step><display-octave>4</display-octave></unpitched><duration>1</duration><instrument id="P1-I37"/><voice>1</voice><type>16th</type><notehead parentheses="yes">normal</notehead></note>
+      <note dynamics="100.00"><chord/><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead>x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead parentheses="yes">x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I39"/><voice>1</voice><type>16th</type><notehead parentheses="yes">normal</notehead></note>
+      <note dynamics="100.00"><chord/><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead>x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead parentheses="yes">x</notehead></note>
+      <note dynamics="100.00"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead>x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead parentheses="yes">x</notehead></note>
+    </measure>
+    <measure number="2">
+      <note dynamics="100.00"><unpitched><display-step>F</display-step><display-octave>4</display-octave></unpitched><duration>1</duration><instrument id="P1-I37"/><voice>1</voice><type>16th</type></note>
+      <note dynamics="100.00"><chord/><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead>x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead parentheses="yes">x</notehead></note>
+      <note dynamics="100.00"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead>x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead parentheses="yes">x</notehead></note>
+      <note dynamics="100.00"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead>x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead parentheses="yes">x</notehead></note>
+      <note dynamics="100.00"><unpitched><display-step>F</display-step><display-octave>4</display-octave></unpitched><duration>1</duration><instrument id="P1-I37"/><voice>1</voice><type>16th</type></note>
+      <note dynamics="100.00"><chord/><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead>x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead parentheses="yes">x</notehead></note>
+      <note dynamics="100.00"><unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I39"/><voice>1</voice><type>16th</type></note>
+      <note dynamics="100.00"><chord/><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead>x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead parentheses="yes">x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>F</display-step><display-octave>4</display-octave></unpitched><duration>1</duration><instrument id="P1-I37"/><voice>1</voice><type>16th</type><notehead parentheses="yes">normal</notehead></note>
+      <note dynamics="100.00"><chord/><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead>x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead parentheses="yes">x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I39"/><voice>1</voice><type>16th</type><notehead parentheses="yes">normal</notehead></note>
+      <note dynamics="100.00"><chord/><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead>x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead parentheses="yes">x</notehead></note>
+      <note dynamics="100.00"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead>x</notehead></note>
+      <note dynamics="44.44"><unpitched><display-step>G</display-step><display-octave>5</display-octave></unpitched><duration>1</duration><instrument id="P1-I43"/><voice>1</voice><type>16th</type><notehead parentheses="yes">x</notehead></note>
+    </measure>
+  </part>
+</score-partwise>

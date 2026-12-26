@@ -1,0 +1,13 @@
+# The manual's screenshots (app/docs/img): ./build.sh --host, then
+#   app/build/host/vnl-1_host app/tests/screens.txt app/docs/img
+wait 900
+shot screen-ready.png
+tap PLAY
+wait 12000
+turn K2 3
+wait 300
+shot screen-playing.png
+wait 2000
+tap PLAY
+wait 30
+shot screen-settings.png

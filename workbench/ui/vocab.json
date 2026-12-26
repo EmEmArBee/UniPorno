@@ -1,0 +1,193 @@
+{
+  "_note": "The screens' vocabulary (docs/superpowers/plans/2026-11-06-device-screens.md): the draw items, actions and values ui/screens.js may use, which device.js (the mock) and the device's UI runtime both implement. device.js's problems() and tools/screens/gen.py refuse anything outside it. Adding a word here means implementing it twice: in device.js and in app/ui. items: a draw item's kind (the key that names it) and every key it may carry, in the order the generator numbers them (ui_item_kind). actions: an action's kind ({ go } or { do }) and its other keys (ui_action, after UA_NONE). values: the names a template ({name}) or a condition (when) may read: fixed ones, and patterns: {a-b} a number in that range, {field} a key of screens.js's fields, {row} a row id of rows.js, {line} a key of screens.js's lines. record: a turntable's record, { record: [cx, cy, r], value, color, back, past } (VNL-1's splash and now-playing screens): a disc of radius r centred at (cx, cy) in the band (cy may be negative: a band below the centre; -128..127), in back, five grooves in past, a label of radius r * 5 / 13 in color with a mark that turns with value (a number, 1/256 turns: the cream dot at 0 points right); nothing else may draw over its label, which the device redraws alone as it turns. A small record (r under 16, e.g. r 7 in a status bar) is drawn to the pixel instead: a label of radius (r * 3 + 3) / 7, one groove (r - 2), a one-pixel dot, a one-pixel hole, no wedge; a bigger one's wedge starts at 3/10 of its label's radius. text's fit: [w, FONT]: wider than w in its font, the text is drawn in FONT instead. go's root: true: the screen alone on the breadcrumb (HOME between the main and now-playing screens); the home itself (boot's, HOME's elsewhere, the one a new song returns to) is Settings' HOME SCREEN. A screen's fade: true: its text, rects, icons, meters and sections are drawn mixed toward their band's background by {fade} (a number, 0 as they are .. 16 the background; each channel (c * (16 - f) + bg * f) / 16, rounded down): the splash's text fading out into now playing's (app.c), the device redrawing the text's columns alone (right of the records). lock: { do: \"lock\", part } locks or unlocks a part (a new song keeps a locked part: app.c; SEQ held on a part's screen), { do: \"lock\", byCursor: [part | null, ...] } the highlighted menu line's part (SEQ held on the main screen; null: nothing); long: a key's or a button's action when held (a key UI_LONG_MS, a button UI_HOLD_MS: nav.h, device.js), the action itself when let go sooner; lockDrums, lockBass, lockComp, lockLead, lockPad, lockTexture and lockSong (the song line) are true while that part is locked. turn's wrap: true: a list of choices wraps around at its ends (past the last, the first; before the first, the last), for this control only (the field elsewhere stops at its ends). save: { do: \"save\" } the song playing (or ready, or held) saved: into the highlighted slot on a list of saved songs (list: \"saved\"), else into the first free one (the device's flash, app/ui/saved.c; written only while all is silent). readout: the device's measures in the header (SAVE held on the Song screen; SAVE elsewhere). recall: the highlighted saved song becomes the next song (it starts as a new song does). erase: the highlighted saved song deleted. A screen's list: \"sections\" (the song's sections) or \"saved\" (the 16 saved-song slots): slot{0-9} a line's song name (its layout; empty: \"\"), slot{0-9}Num its slot number, slot{0-9}Info its key, mode and tempo, slot{0-9}Empty true for an empty slot, slot{0-9}Pend true while its save waits for silence; slotRange the pager (\"1-7 OF 16\"). theme: { do: \"theme\" } the screen's colors, the next of base's gfx.c palettes (a turn: detents of them, wrapping; a button: the next), at once, the device remembering it (Settings, GLO); {theme} its name (\"PLUM+\"). bassSat: { do: \"bassSat\" } the bass's harmonics (Settings' BASS SATURATION) on or off (a turn: each detent flips it; a button: flips it), the engine taking it at the next fresh bass note, the device remembering it; {bassSat} \"ON\" or \"OFF\". homeScreen: { do: \"homeScreen\" } the home (Settings' HOME SCREEN): each detent (a button: once) flips it between the now-playing screen and the main screen (the breadcrumb under the screen shown starting from it), the device remembering it; {homeScreen} \"SIMPLE\" (now playing, the default) or \"DETAILED\" (the main screen). setting: { do: \"setting\", byCursor: [action | null, ...] } the highlighted line's action (theme, bassSat, homeScreen; null: nothing): Settings' knobs. A screen's rows with no menu, list or lanes: its plain lines, the highlight (ALGO, SELECT, PRESET) moving over them (sel{0-9}). move: { do: \"move\" } the move at the section's end (song.h's MOVE_*, the move row): each press the next (OFF, STUTTER SIMPLE, STUTTER COMPLEX, DRUM FILL, COMP FILL), said; the key blinks while one waits. stutter: { do: \"stutter\" } held, the whole mix stutters from the next 16th until let go.",
+  "items": {
+    "text": [
+      "text",
+      "font",
+      "x",
+      "right",
+      "after",
+      "y",
+      "color",
+      "fit",
+      "when",
+      "arrows",
+      "arrowsRight"
+    ],
+    "rect": [
+      "rect",
+      "color",
+      "when"
+    ],
+    "icon": [
+      "icon",
+      "x",
+      "y",
+      "color",
+      "when"
+    ],
+    "meter": [
+      "meter",
+      "value",
+      "color",
+      "back",
+      "when"
+    ],
+    "knobs": [
+      "knobs",
+      "when"
+    ],
+    "sections": [
+      "sections",
+      "color",
+      "back",
+      "past",
+      "when"
+    ],
+    "lanes": [
+      "lanes",
+      "parts",
+      "label",
+      "rowH",
+      "window",
+      "keys",
+      "live",
+      "when"
+    ],
+    "faders": [
+      "faders",
+      "parts",
+      "labels",
+      "tags",
+      "when"
+    ],
+    "record": [
+      "record",
+      "value",
+      "color",
+      "back",
+      "past",
+      "when"
+    ]
+  },
+  "actions": {
+    "go": [
+      "go",
+      "root"
+    ],
+    "play": [],
+    "nudge": [
+      "field",
+      "by",
+      "byCursor"
+    ],
+    "turn": [
+      "field",
+      "step",
+      "byCursor",
+      "wrap"
+    ],
+    "cursor": [],
+    "page": [],
+    "part": [],
+    "jump": [
+      "i"
+    ],
+    "reroll": [
+      "part",
+      "long"
+    ],
+    "mute": [
+      "part",
+      "long"
+    ],
+    "solo": [
+      "part"
+    ],
+    "level": [
+      "part"
+    ],
+    "lock": [
+      "part",
+      "byCursor"
+    ],
+    "save": [
+      "long"
+    ],
+    "readout": [],
+    "recall": [],
+    "erase": [],
+    "theme": [],
+    "bassSat": [],
+    "setting": [
+      "byCursor"
+    ],
+    "homeScreen": [],
+    "seed": [],
+    "keepMix": [],
+    "stutter": [],
+    "move": []
+  },
+  "values": {
+    "fixed": [
+      "APP",
+      "song",
+      "stopped",
+      "idle",
+      "msg",
+      "msg0",
+      "msg1",
+      "map",
+      "section",
+      "bar",
+      "bars",
+      "chord",
+      "pending",
+      "rhythm",
+      "progress",
+      "page",
+      "ready",
+      "known",
+      "secCount",
+      "looping",
+      "secRange",
+      "spin",
+      "fade",
+      "lockDrums",
+      "lockBass",
+      "lockComp",
+      "lockLead",
+      "lockPad",
+      "lockTexture",
+      "lockSong",
+      "slotRange",
+      "theme",
+      "bassSat",
+      "homeScreen",
+      "seedNow",
+      "seedNext",
+      "keepMix"
+    ],
+    "patterns": [
+      "sel{0-9}",
+      "sec{0-9}",
+      "sec{0-9}Bars",
+      "sec{0-9}Now",
+      "sec{0-9}Pend",
+      "{field}",
+      "{field}Frac",
+      "{field}Pend",
+      "{field}First",
+      "{field}Last",
+      "{row}",
+      "{row}Pend",
+      "{line}",
+      "sec{0-9}Key",
+      "slot{0-9}",
+      "slot{0-9}Num",
+      "slot{0-9}Info",
+      "slot{0-9}Empty",
+      "slot{0-9}Pend"
+    ]
+  }
+}

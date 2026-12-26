@@ -1,0 +1,18 @@
+How UniPorno's six extra pads were made (from the Dexed cartridge, 2026-12)
+
+The firmware has no six-operator FM engine, so a DX7 voice cannot be played as it is. What a pad IS can be measured, though:
+all 20,896 voices of the cartridge's .syx banks were read (32-voice bulk dumps), and those that behave as pads kept: a carrier
+envelope with an attack of 0.25 s or more, a release of 1 s or more, a held sustain (level 3 over 55 %), two or more audible
+carriers: 369 voices. Each got an attack and a release (from the carriers' EG rates), a sustain (their level 3), a brightness (the
+modulators' output levels and the feedback) and a detune spread (the carriers' detune and fine tuning). k-means (6 clusters) gave
+the medians below; each is an M_ENS patch (a saw and its detuned partner through a two-pole low-pass, the model of the warm pad):
+
+  INS_PAD_STR   strings-like           90 voices  attack 0.9 s  release 2.3 s  detune 3.8 c  cutoff 1950 Hz
+  INS_PAD_ENS   dark wide FM ensemble  50          1.0 s         3.8 s          11.8 c        810 Hz
+  INS_PAD_VOX   synth vox              94          0.4 s         1.6 s          11.8 c        2300 Hz
+  INS_PAD_GODS  big slow swell         63          1.7 s         4.5 s          16 c          2300 Hz
+  INS_PAD_SWEEP dark sweep, long tail  22          0.4 s         4.6 s          3.4 c         715 Hz
+  INS_PAD_HOLO  slow bloom             50          2.4 s (the cluster's 7.6 s, capped)  4.0 s  6.2 c  1870 Hz
+
+Cutoff = 300 + 2000 * brightness^1.5 Hz; the detune in cents = 2 + 1.4 * spread; the partner's level = 0.45 + 0.05 * spread.
+Each song draws its pad from these, the warm pad and the strings (the choir in one song of five).

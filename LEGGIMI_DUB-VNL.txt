@@ -1,0 +1,24 @@
+DUB/VNL - settimo zip
+=====================
+Decomprimi sopra il fork (stessi percorsi). Non ci sono app/fm1.toml e VERSION.
+
+RISERS: volume di partenza 6 (pagina RISER, LEVEL).
+
+MANDATE: HAI VISTO GIUSTO, e ho trovato anche perche'. Misure (stesso brano, stessa partenza, solo le mandate cambiate):
+- DUB spenti: mandata FX della parte a 0 -> cambia il suono; mandata DUB a 0 -> nessun cambiamento (giusto: i DUB sono spenti).
+- DUB reverb acceso: ALTRE parti uguali, le due mandate cambiavano il suono con peso simile: entrambe finivano nello STESSO
+  riverbero. Il motivo e' di fondo: il DUB delay e il DUB reverb NON sono unita' a parte, sono il delay e la plate di VNL-1 con i
+  controlli aperti (la memoria dell'FM-1 non ha spazio per un secondo riverbero). E in piu' io avevo fatto un accoppiamento
+  sbagliato: con il DUB delay acceso le mandate "proprie" delle parti al delay venivano moltiplicate dal SEND del DUB.
+- Ora la regola e' una sola: un DUB acceso PRENDE IN CARICO la sua unita'. DUB delay acceso = il delay e' alimentato solo dalle
+  mandate DUB (K2) e la mandata FX (K1) arriva a chorus e plate; DUB reverb acceso = la plate e' alimentata solo dalle mandate DUB e
+  K1 arriva a chorus e delay; tutti e due accesi = K1 arriva solo al chorus. Tutti e due spenti = K1 arriva a tutto e K2 non fa nulla.
+- Misura dopo la modifica (differenza del suono mettendo a 0 la mandata delle keys, DUB reverb acceso): FX -6,4 dB, DUB -8,2 dB
+  (prima -3,8 e -11,9): le due mandate pesano in modo comparabile e agiscono su cose diverse.
+- Il carattere di un DUB acceso cambia un po': prima si SOMMAVA agli echi/riverbero del brano, ora li sostituisce con il tuo mix
+  mandato dai K2. Ho alzato un po' il SEND del DUB (delay 0,30->0,45; reverb 0,25->0,35) cosi' il livello resta simile (misurato: stesso livello
+  a DUB acceso e spento). Se preferivi il vecchio modo "si somma", dimmelo e lo rimetto come opzione.
+- Vera separazione (due delay e due riverberi indipendenti) = ~32 KB di pool in piu' e un secondo riverbero in CPU: non l'ho fatta
+  senza poter misurare il dispositivo.
+
+VERIFICATO (simulatore host): misure sopra, audio identico a VNL-1 a valori di partenza, scenari. NON VERIFICATO: dispositivo.

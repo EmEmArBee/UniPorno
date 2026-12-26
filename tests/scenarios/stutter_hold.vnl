@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# DUB/VNL: VNL-1's held stutter on the top white key (G5, engine/sthold.c) is out of the way here; the FX mode's STUTTER
+# (a key of its own, with K1-K4) replaces it (tests/scenarios/dub.vnl). The top key does nothing outside the FX mode:
+# no stutter caught, none said, no light.
+listen
+wait 1400
+tap PLAY
+wait 3900
+expect playing 1
+key 26 down
+wait 1500
+expect hold -1
+expect key_lit <67108864
+key 26 up
+wait 500
+expect hold -1
+tapkey 26
+wait 300
+expect move 0
+expect hold -1

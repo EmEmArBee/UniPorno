@@ -1,0 +1,60 @@
+UNIPORNO 2.1.0 - groovebox generativa Ambient Jungle & Intelligent D&B per M-VAVE FM-1
+(fork di DUB/VNL, che e' VNL-1 di pianomansam + FX di GIO-1)
+
+SUONA DA SOLA
+  PLAY avvia (non parte da solo all'accensione). Ogni brano: 160-176 BPM, 48-76 bar, solo Dorian/Aeolian,
+  umore sad / wistful / warm. Amen-style break (pattern: amen, twostep, roller, drift), sub o FM bass, pad
+  sempre presenti (a volte coro), kit Crunchy / Room-big / Boom-bap (dal seed), ambienza propria.
+  Prima di ogni fine sezione parte un riser (2 bar prima se la sezione e' di 8+ bar, 1 bar se piu' corta).
+
+SCHERMATA PRINCIPALE (now playing): 4 MACRO
+  K1 cutoff   K2 resonance   -> filtro passa-basso sul master
+  K3 complexity               -> il "motion" del brano (quanto cambia e quanto e' fitto)
+  K4 world openness           -> livello dell'ambienza; oltre il 30% drum e basso arretrano, i pad avanzano
+  TIENI PREMUTO un tasto giallo (batteria/basso/accordi/lead/pad) e gira K1 o K2: agiscono SOLO su quella
+  parte (K1 cutoff, K2 risonanza; il valore resta). Un tocco breve sul tasto fa il mute come prima, ma
+  al rilascio (se nel frattempo hai girato una manopola, niente mute).
+  Tempo, tonalita' e mood: schermata dettagliata (HOME): K1 key, K2 tempo (140-180), K3 motion, K4 mood.
+
+NOVITA' 2.1.0
+  - Batteria: 35 pattern convertiti dai tuoi MIDI (break, two-step, ambient) piu' l'amen; ghost dai colpi leggeri.
+  - Piu' varieta': 7 set in piu', 6 pad nuovi derivati dalle patch Dexed (vedi UNIPORNO-PADS.txt), una scena "world" sempre presente;
+    il primo brano all'accensione ora cambia (timer a 24 MHz + rumore del pot su 12 frame: se resta uguale dimmelo).
+  - K1/K2 filtrano ogni parte PRIMA degli invii: delay e reverb DUB suonano non filtrati. La risonanza non fa piu' scalini.
+  - K3 e' live (hat e ghost note subito); K4 piu' udibile (ambienza piu' forte, drum e basso arretrano da 20%, pad avanti).
+  - Settings: KEEP MIX (ON di default): mute, volumi e send restano da un brano all'altro.
+
+NOVITA' 2.0.1
+  - Tempo in HOME: era limitato a 70-90 (da qui il dimezzamento); ora 140-180.
+  - Pannello dei knob: girando K1-K4 in HOME e in ARP compare per 2,5 s cosa muovi e quanto (4 colonne con barra).
+  - Macro: 5% a scatto (un giro ~ 0-100); il cutoff K1 e' rimappato: tutta la corsa si sente.
+  - ARP (Parts): K1-K4 sono le macro; i tasti FX funzionano li' (tieni un effetto e K1-K4 lo modellano; un tasto giallo
+    tenuto insieme lo punta su quella parte). In ARP K1/K2 non hanno piu' mute/solo: restano i tasti gialli.
+  - Schermata FX: effetti nello stesso ordine dei tasti. Tile texture in main: WORLD <ambienza>, poi DUST e NOISE.
+
+AMBIENZA (riga AMBIENCE in Texture; la sorteggia il brano): None, Rain, Pond, Forest, Jungle, City, Factory.
+  Sintetizzate (nessun campione): pioggia, stagno (grilli, rane, gocce), foresta (vento, uccelli),
+  giungla (cicale, rane, uccelli), citta' (rombo, traffico, clacson), fabbrica (ronzio, colpi, vapore).
+
+SEED (GLO = Settings)
+  NEXT SEED: codice di 4 cifre esadecimali del prossimo brano (la manopola lo cambia di 1, veloce di 16).
+  THIS SONG: il codice del brano che vedi/senti. Lo stesso codice = lo stesso brano (a parita' di firmware,
+  lock e override). Se il brano e' fermo, il nuovo seed diventa subito il brano pronto: poi PLAY.
+  All'accensione il seed e' casuale.
+
+SCHERMATE
+  Splash UNIPORNO con cassetta y2k; in main: cassetta a sinistra (le ruote girano col brano), a destra due
+  casse: sopra reagisce agli alti, sotto ai bassi. Le animazioni a sinistra sono tolte.
+
+DA SAPERE (onesto)
+  - Non ho potuto compilare per il dispositivo (toolchain JieLi solo su GitHub Actions) ne' ascoltare: ho
+    verificato col simulatore host (render WAV, schermate PNG, scenari dub e basic che il CI esegue).
+    Dimensione immagine / RAM / CPU sul vero FM-1: da vedere nella riga "image ... RAM ... pool" del build.
+    Il cpuguard esiste, ma un brano a 170 BPM carica la CPU piu' di uno a 80.
+  - id_prefix = FM-1_96 e' una mia scelta: controlla che sia libero. Ho cambiato in fm1.toml solo
+    nome/titolo/id/tagline/descrizione/usb; repo, sito e installer puntano ancora a fm1-DUBVNL.
+  - I test unitari/scenari (song, clash, candidates, ui, parity, kits-native, e quelli con numeri di bar) non
+    sono riallineati ai nuovi tempi/set/pattern: falliscono in locale. Non bloccano il CI (esegue solo dub e basic).
+    Il mock del workbench (device.js) non conosce SEED ne' le nuove ambienze.
+  - La dub siren (tasto LFO) e' ancora presente: i riser automatici sono le "transizioni"; dimmi se la tolgo.
+  - Le ambienze e i livelli sono tarati a orecchio-numerico (RMS), non ascoltati: probabile ritocco.

@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# VNL-1 plays two whole generated songs with their 2-4 s silent gaps, from one PLAY (the end of a song moves on). Writes songs.wav (listen to it).
+#   app/build/host/uniporno_host tests/scenarios/songs.vnl app/build/scenarios
+#   VNL_SCORE=app/build/scenarios/songs ... writes songs.log, songs-N.mid, songs-N.musicxml (tests/run_tests.sh does):
+#   the log's times are times in songs.wav, which records from boot
+wav songs.wav
+# MASTER all the way up (the simulator starts it at half: -12 dB), so songs.wav has the engine's own level
+master 4096
+tap PLAY
+wait 1000
+expect playing 1
+expect songs 1
+shot now.png
+peakreset
+# two whole songs: a song lasts at most 210 s and a gap at most 4 s, so by 430 s the third has started (and, lasting at
+# least 120 s, is the only one cut off: its files are marked partial). Stopping at 215 s once hid song 2's lead section.
+wait 430000
+expect songs 3
+expect playing 1
+wavstop
+# heard near -6 dBFS, and never past full scale
+expect peak_db_min -9
+expect peak_db_max <0

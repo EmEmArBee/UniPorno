@@ -1,0 +1,150 @@
+{
+  "comment": "VNL-1 sample set: sources, the files fetch.sh downloads and what pack.py makes of them. Picks and layers from the instrument spike (docs/research/instrument-spike-2026-10-24.md on spike/instruments, rounds 1-5). Lengths and seconds are in s.",
+  "license_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+  "sources": {
+    "vcsl": {
+      "name": "Versilian Community Sample Library (VCSL)",
+      "url": "https://github.com/sgossner/VCSL",
+      "raw": "https://raw.githubusercontent.com/sgossner/VCSL/master/",
+      "license": "LICENSE"
+    },
+    "emily": {
+      "name": "Karoryfer Emilyguitar",
+      "url": "https://github.com/sfzinstruments/karoryfer.emilyguitar",
+      "raw": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.emilyguitar/master/",
+      "license": "LICENSE"
+    },
+    "shiny": {
+      "name": "Karoryfer Shinyguitar",
+      "url": "https://github.com/sfzinstruments/karoryfer.shinyguitar",
+      "raw": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/master/",
+      "license": "LICENSE"
+    },
+    "bigcat": {
+      "name": "Karoryfer Samples x Bigcat Instruments cello",
+      "url": "https://github.com/sfzinstruments/karoryfer-bigcat.cello",
+      "raw": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/master/",
+      "license": "LICENSE"
+    },
+    "vsco": {
+      "name": "Versilian Studios Chamber Orchestra 2 Community Edition (VSCO-2 CE)",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "raw": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/",
+      "license": "LICENSE",
+      "license_sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "license_comment": "CC0 1.0 Universal as plain text (the Statement of Purpose and sections 1-4, word for word the legal code's, without its header's disclaimer): another file than the other sources' copy, so its own hash"
+    },
+    "jazz_reamp": {
+      "name": "the Shinyguitar's ten SB_JAZZ notes (shiny, as fetched), re-amped by Sam through a jazz amp and cabinet (2026-11-10: the second take; the first held the raw notes 12 dB down, unprocessed)",
+      "take": "Sampled-Guitar.wav",
+      "license_spdx": "GPL-3.0-or-later",
+      "license_comment": "Sam's re-amp recording (Copyright (C) 2026 Sam Oltz) is GPL-3.0-or-later, as VNL-1's own code (LICENSE); the notes it re-amps are the Shinyguitar's, CC0 1.0 (shiny).",
+      "comment": "One local recording (not fetched: copy it to SCRATCH/dl_jazz_reamp/): 44.1 kHz, 16-bit, its two channels identical (summed to mono), the notes in the raw files' alphabetical order, each from silence.",
+      "order": ["Samples/electric/a3_vl2_rr1_2.wav", "Samples/electric/a4_vl2_rr1_2.wav", "Samples/electric/a5_vl2_rr1_2.wav",
+                "Samples/electric/c4_vl2_rr1_2.wav", "Samples/electric/c5_vl2_rr1_2.wav", "Samples/electric/c6_vl2_rr1_2.wav",
+                "Samples/electric/eb4_vl2_rr1_2.wav", "Samples/electric/eb5_vl2_rr1_2.wav", "Samples/electric/gb4_vl2_rr1_2.wav",
+                "Samples/electric/gb5_vl2_rr1_2.wav"]
+    },
+    "freepats_nylon": {
+      "name": "FreePats Spanish Classical Guitar 2019-06-18 (SF2)",
+      "url": "https://freepats.zenvoid.org/Guitar/acoustic-guitar.html",
+      "archive": "https://freepats.zenvoid.org/Guitar/SpanishClassicalGuitar/SpanishClassicalGuitar-SF2-20190618.7z",
+      "license": "SpanishClassicalGuitar-SF2-20190618/cc0.txt"
+    }
+  },
+  "banks": [
+    {
+      "id": "SB_KNIGHT", "src": "vcsl", "attack": 0.7, "loop": 0.1,
+      "comment": "Upright Piano, Knight, vl2 (as heard in the spike), every 10 semitones C#2-D#6. File names sit an octave under MIDI's (C#1 is MIDI 37).",
+      "zones": [
+        {"file": "Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_C#1.wav", "hint": 37},
+        {"file": "Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_B1.wav", "hint": 47},
+        {"file": "Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_A2.wav", "hint": 57},
+        {"file": "Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_G3.wav", "hint": 67},
+        {"file": "Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_F4.wav", "hint": 77},
+        {"file": "Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_D#5.wav", "hint": 87}
+      ]
+    },
+    {
+      "id": "SB_NYLON", "src": "freepats_nylon", "attack": 0.5, "loop": 0.08,
+      "comment": "Chromatic one-shots in the SF2's preset 0:0; the spike's roots E2 A2 D3 G3 B3 E4 A4.",
+      "sf2": "SpanishClassicalGuitar-SF2-20190618/SpanishClassicalGuitar-20190618.sf2",
+      "preset": [0, 0],
+      "roots": [40, 45, 50, 55, 59, 64, 69]
+    },
+    {
+      "id": "SB_EMILY", "src": "emily", "attack": 0.7, "loop": 0.1,
+      "comment": "mf layer, rr1. The file names are standard pitch (e2 is MIDI 40; measured: no energy an octave below).",
+      "zones": [
+        {"file": "notes/e2_mf_rr1.wav", "hint": 40},
+        {"file": "notes/a2_mf_rr1.wav", "hint": 45},
+        {"file": "notes/eb3_mf_rr1.wav", "hint": 51},
+        {"file": "notes/a3_mf_rr1.wav", "hint": 57},
+        {"file": "notes/eb4_mf_rr1.wav", "hint": 63},
+        {"file": "notes/a4_mf_rr1.wav", "hint": 69},
+        {"file": "notes/eb5_mf_rr1.wav", "hint": 75},
+        {"file": "notes/a5_mf_rr1.wav", "hint": 81}
+      ]
+    },
+    {
+      "id": "SB_JAZZ", "rate": 12000, "attack": 0.6, "loop": 0.1, "after_kits": true, "use": "reamp_pcm",
+      "comment": "The jazz guitar (a candidate lead, 2026-11-10): the Shinyguitar archtop's magnetic pickup (electric), vl2 (velocities 33-64: jazz is played soft), rr1, every minor 3rd A3-C6 (the lead's register); standard pitch (the SFZ's keycenters). At 12 kHz; laid out after the kits (after_kits), so every other zone keeps its place. Three versions (variants; use: the one packed): reamp_pcm, packed (its own note); reamp, Sam's re-amp of the raw notes through his amp and cabinet (the tone: tone.py bypassed) as ADPCM in the bank, ten zones; its cut 0.55 s and a 0.15 s loop (0.1 s put a loop seam on Eb4 and, at 0.12 s, C4), at 12 kHz (16 and 22.05 kHz with the codes searched, 4-8 dB less ADPCM noise, made no difference Sam could hear to the buzz he hears: back to 12 kHz, the bank's room kept for a cello); chain, the raw notes through tone.py's chain (a warm, round, dark jazz box), the first version (2026-11-10).",
+      "variants": {
+        "reamp_pcm": {"src": "jazz_reamp", "tone": {"bypass": true}, "store": "pcm16", "attack": 0.38, "loop": 0.12,
+                      "comment": "Sam, 2026-11-10: every 4-bit version sounded sub-par next to the plain PCM: the re-amp uncompressed, 16-bit PCM at 12 kHz in the firmware's image (out of the bank: room for a cello), six zones every 6 semitones (A3 C4 Gb4 C5 Gb5 C6: Eb5's attack grit left out), each note within 3 semitones of one from F#3 to Eb6, 0.5 s each (a 0.38 s attack, a 0.12 s loop).",
+                      "zones": [
+            {"file": "Samples/electric/a3_vl2_rr1_2.wav", "hint": 57},
+            {"file": "Samples/electric/c4_vl2_rr1_2.wav", "hint": 60},
+            {"file": "Samples/electric/gb4_vl2_rr1_2.wav", "hint": 66},
+            {"file": "Samples/electric/c5_vl2_rr1_2.wav", "hint": 72},
+            {"file": "Samples/electric/gb5_vl2_rr1_2.wav", "hint": 78},
+            {"file": "Samples/electric/c6_vl2_rr1_2.wav", "hint": 84}
+                      ]},
+        "reamp": {"src": "jazz_reamp", "tone": {"bypass": true}, "attack": 0.55, "loop": 0.15},
+        "chain": {"src": "shiny",
+                  "tone": {"in_db": -6.0, "tone_hz": 2200.0, "tone_order": 1, "drive": 1.5, "hp_hz": 90.0,
+                           "body_hz": 350.0, "body_db": 3.0, "body_q": 0.9, "cab_hz": 4500.0, "cab_order": 4,
+                           "out_db": -1.0}}
+      },
+      "zones": [
+        {"file": "Samples/electric/a3_vl2_rr1_2.wav", "hint": 57},
+        {"file": "Samples/electric/c4_vl2_rr1_2.wav", "hint": 60},
+        {"file": "Samples/electric/eb4_vl2_rr1_2.wav", "hint": 63},
+        {"file": "Samples/electric/gb4_vl2_rr1_2.wav", "hint": 66},
+        {"file": "Samples/electric/a4_vl2_rr1_2.wav", "hint": 69},
+        {"file": "Samples/electric/c5_vl2_rr1_2.wav", "hint": 72},
+        {"file": "Samples/electric/eb5_vl2_rr1_2.wav", "hint": 75},
+        {"file": "Samples/electric/gb5_vl2_rr1_2.wav", "hint": 78},
+        {"file": "Samples/electric/a5_vl2_rr1_2.wav", "hint": 81},
+        {"file": "Samples/electric/c6_vl2_rr1_2.wav", "hint": 84}
+      ]
+    },
+    {
+      "id": "SB_CELLO", "src": "bigcat", "rate": 16000, "attack": 0.4, "loop": 0.3, "after_kits": true,
+      "comment": "The sampled cello (a candidate lead, 2026-11-11): the Karoryfer x Bigcat cello's sustained bowing (sus), mp (velocities 33-64), the first round robin (_d), every tritone A2-A4 (Sam, after round 1: an octave down, a cello's melody G2-E4, its top A4: F#2 to C5 within 3 semitones of a zone). The file names are an octave under standard pitch (measured: A1_mp_d.wav sounds A2, MIDI 45; the SFZ's keycenters say 33). Straight tone (no vibrato in the take: the sampler's delayed vibrato sings it), so a 0.3 s loop of whole periods holds the bow's sustain. Laid out after the kits (after_kits), so every other zone keeps its place.",
+      "zones": [
+        {"file": "Samples/sus/A1_mp_d.wav", "hint": 45},
+        {"file": "Samples/sus/Eb2_mp_d.wav", "hint": 51},
+        {"file": "Samples/sus/A2_mp_d.wav", "hint": 57},
+        {"file": "Samples/sus/Eb3_mp_d.wav", "hint": 63},
+        {"file": "Samples/sus/A3_mp_d.wav", "hint": 69}
+      ]
+    },
+    {
+      "id": "SB_HARP", "src": "vsco", "rate": 16000, "attack": 0.6, "loop": 0.1, "after_kits": true,
+      "comment": "The sampled harp (a candidate lead, 2026-11-11, in place of round 1's modal retone: Sam heard an electric piano): VSCO-2 CE's concert harp, mf, every third F4-D6 (the lead's register, Bb4-E6 on the styles' bands: every note within 2 semitones of a zone); standard pitch (measured: A4 sounds 437 Hz). Its attack the pluck and the first 0.6 s of ring, then a short loop the sampler's envelope decays (the harp's own ring: patch.c).",
+      "zones": [
+        {"file": "Strings/Harp/KSHarp_F4_mf.wav", "hint": 65},
+        {"file": "Strings/Harp/KSHarp_A4_mf.wav", "hint": 69},
+        {"file": "Strings/Harp/KSHarp_C5_mf.wav", "hint": 72},
+        {"file": "Strings/Harp/KSHarp_E5_mf.wav", "hint": 76},
+        {"file": "Strings/Harp/KSHarp_G5_mf.wav", "hint": 79},
+        {"file": "Strings/Harp/KSHarp_B5_mf.wav", "hint": 83},
+        {"file": "Strings/Harp/KSHarp_D6_mf.wav", "hint": 86}
+      ]
+    }
+  ],
+  "kits_comment": "The workbench's sampled kits (wb_drums.c), reduced: from workbench/samples (prep_kits.py's files and kits.json), each piece's layers picked (kits.json's layer indices: the second and the top), the first round robin, at rate, cut to len s (a new hit restarts a lane, so a tail only shows at a phrase's end). Dusty (gogodze) is retired (2026-11-10) and not packed: pack.py keeps its set's index, empty.",
+  "kits": {"rate": 22050, "layers": [1, 3],
+           "len": {"kick": 0.55, "snare": 0.6, "rim": 0.45, "hat": 0.4, "ohat": 0.9, "ride": 1.0}}
+}

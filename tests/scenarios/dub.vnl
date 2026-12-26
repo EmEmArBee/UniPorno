@@ -1,0 +1,292 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# DUB/VNL in the host simulator: FX mode (the FX button), the twelve drop-in effects held on their keys, an effect aimed
+# at one part with a mixer key, the DUB delay (G#) and DUB reverb (A#) with their knobs, the noise key (D), the Mixer on
+# ENV. Nothing may blow up: the output stays under full scale and the song keeps playing.
+#   ./build.sh --host, then app/build/host/uniporno_host tests/scenarios/dub.vnl app/build/scenarios
+master 4096
+tap PLAY
+wait 8000
+expect playing 1
+peakreset
+# the FX mode: its screen, a light on FX
+tap FX
+wait 200
+shot dub-fx.png
+# every effect, held for a moment (keys: C# D# F# G# A# C#, E F G A B C D E F)
+key 11 down
+wait 600
+shot dub-fx-held.png
+key 11 up
+key 12 down
+wait 400
+key 12 up
+key 14 down
+wait 600
+key 14 up
+key 16 down
+wait 600
+key 16 up
+key 18 down
+wait 800
+key 18 up
+key 19 down
+wait 1200
+key 19 up
+key 21 down
+wait 800
+key 21 up
+key 23 down
+wait 800
+key 23 up
+key 24 down
+wait 2500
+key 24 up
+key 8 down
+wait 1500
+key 8 up
+key 10 down
+wait 1500
+key 10 up
+key 13 down
+wait 1000
+key 13 up
+# stutter (G#), roll (A#) and tape stop (C#) with a knob turned while they are held
+key 15 down
+wait 400
+turn K1 8
+wait 1500
+shot dub-stutter.png
+key 15 up
+wait 800
+key 17 down
+wait 3000
+key 17 up
+wait 800
+key 20 down
+wait 700
+turn K1 6
+wait 1500
+shot dub-tape.png
+key 20 up
+wait 1500
+# phaser with its knobs, freeze held long, wash with its duck
+key 8 down
+turn K2 10
+wait 2000
+key 8 up
+key 19 down
+wait 3000
+key 19 up
+wait 1500
+key 18 down
+turn K4 -20
+wait 1500
+key 18 up
+wait 800
+# the three effects after the first round: crush (D#), reverse (F#), siren (the top key), each with a knob turned held
+key 22 down
+wait 300
+turn K1 -6
+wait 1500
+key 22 up
+wait 600
+key 25 down
+wait 2500
+key 25 up
+wait 800
+key 26 down
+wait 1500
+shot dub-fx-siren.png
+key 26 up
+wait 1500
+# a filter on one part: LowPass held, then drums (F), then bass (G) with it
+key 21 down
+key 0 down
+wait 1200
+shot dub-aim.png
+key 0 up
+key 2 down
+wait 800
+key 2 up
+key 21 up
+wait 500
+# the knobs in the FX mode
+turn K1 6
+turn K2 -4
+turn K3 3
+turn K4 5
+wait 200
+shot dub-knobs.png
+tap FX
+wait 100
+# the top key outside the FX mode does nothing (VNL-1's own stutter is out of the way)
+key 26 down
+wait 800
+key 26 up
+wait 500
+# the LFO mode: the DUB siren; its waveforms on six black keys, SELECT turns the pages, K1-K4 their values
+tap LFO
+wait 200
+shot dub-siren.png
+key 13 down
+wait 1200
+key 13 up
+wait 1500
+key 15 down
+wait 800
+turn K1 5
+key 15 up
+wait 1200
+key 17 down
+wait 800
+key 17 up
+wait 800
+key 20 down
+wait 800
+key 20 up
+wait 800
+key 22 down
+wait 800
+key 22 up
+wait 800
+tapkey 3
+key 25 down
+wait 1500
+shot dub-siren-noise.png
+key 25 up
+wait 1500
+tapkey 3
+turn SELECT 1
+turn K1 4
+turn K2 4
+turn K3 2
+key 15 down
+wait 1200
+key 15 up
+wait 200
+shot dub-siren-page2.png
+turn SELECT 1
+turn K3 -8
+turn SELECT 1
+turn K1 6
+wait 300
+turn K4 1
+turn K4 1
+key 13 down
+wait 600
+key 13 up
+wait 300
+key 13 down
+wait 600
+key 13 up
+wait 200
+shot dub-siren-page4.png
+turn SELECT 1
+turn K1 4
+turn K4 6
+wait 200
+shot dub-siren-riser.png
+key 19 down
+key 19 up
+wait 1800
+key 21 down
+key 21 up
+wait 3200
+tap LFO
+wait 300
+# the REC mode (REC held 0.6 s; a tap is VNL-1's Saved list): the pedalboard; a pedal's key switches it, SELECT moves, the DUB pedals' knobs
+press REC
+wait 800
+release REC
+wait 300
+shot dub-rec.png
+key 9 down
+key 9 up
+turn K1 6
+wait 600
+key 12 down
+key 12 up
+turn K2 6
+turn K3 -4
+wait 600
+key 0 down
+key 0 up
+turn K1 -4
+wait 400
+key 0 down
+key 0 up
+key 14 down
+key 14 up
+turn K1 5
+wait 300
+shot dub-rec-dub.png
+key 14 down
+key 14 up
+key 9 down
+key 9 up
+key 12 down
+key 12 up
+wait 800
+tap REC
+wait 300
+# the DUB delay: on, its four knobs, feedback high (it saturates, never blows up)
+tapkey 3
+wait 800
+turn K1 -8
+turn K2 20
+turn K3 -5
+turn K4 8
+wait 3000
+shot dub-delay.png
+# the DUB reverb on beside it, the knobs follow it; then the delay held to take them back
+tapkey 5
+wait 500
+turn K1 10
+turn K3 6
+wait 2000
+key 3 down
+wait 700
+key 3 up
+turn K1 3
+wait 1500
+shot dub-both.png
+# the noise key (D): muted, and back
+tapkey 9
+wait 1500
+tapkey 9
+wait 800
+# both off
+tapkey 3
+tapkey 5
+wait 3000
+# the Mixer is ENV's now
+tap ENV
+wait 200
+shot dub-mixer.png
+tap ENV
+wait 200
+# the mixer's sends: ENV, SELECT to the second page and past it; SELECT picks a part, K1 its chain send, K2 its DUB send
+tap ENV
+wait 200
+turn SELECT 1
+turn SELECT 1
+wait 200
+shot dub-sends.png
+turn K1 6
+turn K2 -10
+turn SELECT 1
+turn K2 10
+turn SELECT 1
+turn K1 -50
+wait 300
+shot dub-sends2.png
+turn SELECT -1
+turn SELECT -1
+turn SELECT -1
+turn SELECT -1
+turn SELECT -1
+wait 200
+tap ENV
+wait 300
+expect playing 1
+expect peak_db_max <0
