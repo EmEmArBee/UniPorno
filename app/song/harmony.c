@@ -205,7 +205,12 @@ int harmony_comp_row(const song_roll_t *r)
         return -1;                        /* offbeats, the arpeggio, strum: their own code */
     }
     if (is_harp(ins) && harp_strums(r->seed)) return -1;   /* (a strummed harp) */
-    return row_draw(ins, r->seed, roll_motion(r));   /* the rolled motion: a live Motion request leaves it */
+    {   /* UniPorno: a jungle song's keys are held and half notes, the sparse rows (a bar or two of a chord, not a comp) */
+        const lib_set_t *js = lib_set_by_id((uint8_t)r->v[RF_SET]);
+        int mo = roll_motion(r);
+        if (js && js->flavor == FL_JUNGLE && mo > 18) mo = 18;
+        return row_draw(ins, r->seed, mo);   /* the rolled motion: a live Motion request leaves it */
+    }
 }
 
 static int row_style(const song_roll_t *r, int row)

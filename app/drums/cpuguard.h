@@ -12,13 +12,15 @@
 enum {
     CG_OFF,
     CG_TAILS,   /* the drum lanes' sounds end sooner: faded out after CG_TAIL_S (a hit's body plays; its ring goes) */
-    CG_BED,     /* the bed (surface noise, rain) fades out and stops */
-    CG_PLATE,   /* the plate takes no new input: its tail rings out, then it stops (the chorus and delay stay) */
     CG_VOICES,  /* the release tails go early (voices.h vx_guard 1): a released keys, pad or lead note fades out once
                    quiet, the keys' pool keeps 4 sounding; held notes, the bass and the drums untouched */
     CG_THIN,    /* thinner (vx_guard 2): the keys hold 3 notes (a chord's lowest goes: the bass has it), no pad solo */
+    CG_BED,     /* the bed (surface noise, rain, UniPorno's world) fades out and stops */
+    CG_PLATE,   /* the plate takes no new input: its tail rings out, then it stops (the chorus and delay stay) */
     CG_LEVELS
 };
+/* (UniPorno: the order is not VNL-1's, which cut the bed and the plate before the voices: at 170 BPM the guard steps often, and the
+   reverb and the world are what the songs are made of, so the notes thin first and the plate goes last) */
 #define CG_TAIL_S 0.25f
 
 /* Recovery: a level comes off after CG_CALM_S of calm (the load under the release level, no late blocks), each

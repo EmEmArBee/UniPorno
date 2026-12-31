@@ -46,6 +46,15 @@ static unsigned bass_rhythm(const song_roll_t *r, int style, const lib_pattern_t
    allows (roots always; pedal over a sparse map or a sad song; walk in a walking set) drawn evenly, tilted by the
    rolled motion (roll.h's motion_tilt; Sam, 2026-11-05: "motion roll -> informed busy-ness roll"): pedal sparse,
    roots middle, walk busy */
+/* UniPorno: a jungle song's bass is a deep sub, not the kick's echo: roots only on the one, the 'and' of the second beat and the 'and' of
+   the third (the kick's hits there), each held to the next (up to 14 steps), or one note held over the whole chord (the pedal) */
+static int jungle(const song_roll_t *r)
+{
+    const lib_set_t *s = lib_set_by_id((uint8_t)r->v[RF_SET]);
+    return s && s->flavor == FL_JUNGLE;
+}
+static uint32_t jhits(const song_roll_t *r, uint32_t kick) { return jungle(r) ? (kick & 0x0441u) | 1u : kick; }
+
 static int bass_style_of(const song_roll_t *r, uint32_t seed)
 {
     static const uint8_t BUSY[3] = {1, 2, 0};                                 /* by BS_*: roots, walk, pedal */
@@ -62,8 +71,8 @@ static int bass_style_of(const song_roll_t *r, uint32_t seed)
     uint32_t tot = 0, x;
 
     ok[BS_ROOTS] = 1;
-    ok[BS_WALK] = lib_set_walks(s);
-    ok[BS_PEDAL] = (m && m->sparse) || r->v[RF_MOOD] == 0;
+    ok[BS_WALK] = jungle(r) ? 0 : lib_set_walks(s);
+    ok[BS_PEDAL] = jungle(r) || (m && m->sparse) || r->v[RF_MOOD] == 0;
     for (i = 0; i < 3; i++) tot += ok[i] ? motion_tilt(1, BUSY[i], mo) : 0u;
     rng_seed(&g, seed, 112);
     x = roll_mix(rng_next(&g), 112u) % tot;   /* hashed: a bare stream tracks the others (xorshift is linear) */
@@ -187,7 +196,7 @@ static int bass_note(const song_roll_t *r, int style, const lib_pattern_t *p, in
                      int npcs, int bpc, int next_root)
 {
     return bass_note_at(r, style, bar, step, pcs, npcs, bpc, next_root, root_place(r, pcs[0], bar),
-                        style == BS_ROOTS ? lib_song_hits(r, p, D_KICK, bar) : 0u);
+                        style == BS_ROOTS ? jhits(r, lib_song_hits(r, p, D_KICK, bar)) : 0u);
 }
 
 /* the root (pitch class) of the chord before `bar`'s chord, -1 at the song's start */
@@ -243,7 +252,7 @@ void groove_bass_bar(const song_roll_t *r, const plan_block_t *b, int bar, const
     style = bass_style_at(r, bar);
     nr = next_root_of(r, bar);
     root = root_place(r, chord_pcs[0], bar);
-    kick = style == BS_ROOTS ? lib_song_hits(r, p, D_KICK, bar) : 0u;
+    kick = style == BS_ROOTS ? jhits(r, lib_song_hits(r, p, D_KICK, bar)) : 0u;
     for (i = 0; i < 16; i++)
         out[i] = bass_note_at(r, style, bar, i, chord_pcs, npcs, bpc, nr, root, kick);
 }
@@ -370,8 +379,8 @@ int groove_step(const song_roll_t *r, const plan_block_t *b, int bar, int step, 
             else if (style == BS_WALK)
                 len = (uint32_t)(4.0f * step_samples);
             else {
-                int d = 1;      /* distance in steps to the next bass note, at most one beat */
-                while (d < 4 && !bass_note(r, style, p, bar, (step + d) & 15, chord_pcs, npcs, bpc, nr)) d++;
+                int d = 1, dmax = jungle(r) ? 14 : 4;   /* distance in steps to the next bass note, at most one beat (UniPorno: a bar's most) */
+                while (d < dmax && !bass_note(r, style, p, bar, (step + d) & 15, chord_pcs, npcs, bpc, nr)) d++;
                 len = (uint32_t)((float)d * step_samples);
             }
             n = push(out, n, max, V_BASS, note, vel, swing + (style == BS_ROOTS ? kick_late : 0u), len);

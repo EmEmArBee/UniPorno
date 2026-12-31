@@ -1,4 +1,4 @@
-UNIPORNO 2.1.0 - groovebox generativa Ambient Jungle & Intelligent D&B per M-VAVE FM-1
+UNIPORNO 2.2.0 - groovebox generativa Ambient Jungle & Intelligent D&B per M-VAVE FM-1
 (fork di DUB/VNL, che e' VNL-1 di pianomansam + FX di GIO-1)
 
 SUONA DA SOLA
@@ -15,6 +15,17 @@ SCHERMATA PRINCIPALE (now playing): 4 MACRO
   parte (K1 cutoff, K2 risonanza; il valore resta). Un tocco breve sul tasto fa il mute come prima, ma
   al rilascio (se nel frattempo hai girato una manopola, niente mute).
   Tempo, tonalita' e mood: schermata dettagliata (HOME): K1 key, K2 tempo (140-180), K3 motion, K4 mood.
+
+NOVITA' 2.2.0
+  - Piu' jungle/D&B: basso sub profondo (radici sull'1 e sugli 'and' del 2 e del 3, tenute fino alla nota dopo, o una nota per
+    tutto l'accordo), tastiere tenute (note lunghe), accordi ricchi (9/11). Kit di partenza: Soft brushes o Jazz machine.
+  - CPU guard: ora sacrifica prima le note e per ultimi bed e plate: il DUB reverb e l'ambienza sparivano quando la CPU era
+    al limite (a 170 BPM capita spesso). Era la causa probabile anche del mute texture che non tornava.
+  - Fermo, KEY/TEMPO/MOTION/MOOD (K1-K4 in HOME dettagliata) cambiano il brano pronto.
+  - SEND: DUB delay e DUB reverb separati per parte; colonna RISER (LEVEL, delay, reverb); il riser parte al 32% del vecchio.
+  - Stutter, roll e gate: 1/2, 1/4, 1/8, 1/16, 1/32.
+  - Non fatto: TXTR nei send (la texture entra dopo il riverbero: serve un giro di routing); il riser non e' nel Mixer dei volumi,
+    ma nella colonna RISER della pagina SEND.
 
 NOVITA' 2.1.0
   - Batteria: 35 pattern convertiti dai tuoi MIDI (break, two-step, ambient) piu' l'amen; ghost dai colpi leggeri.

@@ -39,8 +39,8 @@ static const int8_t EP_DEF[DFX_N][4] = {
     [DFX_THROW] = {70, 55, 45, 20}, [DFX_TIME] = {75, 60, 60, 50},    [DFX_SWELL] = {80, 50, 50, 50},
     [DFX_REVERB] = {60, 60, 40, 50}, [DFX_WASH] = {70, 80, 60, 50},   [DFX_FREEZE] = {50, 90, 35, 60},
     [DFX_LOWPASS] = {30, 30, 50, 100}, [DFX_HIGHPASS] = {40, 30, 50, 100}, [DFX_SWEEP] = {60, 60, 50, 100},
-    [DFX_PHASER] = {55, 80, 70, 100}, [DFX_GATE] = {50, 50, 90, 30},  [DFX_DROP] = {0, 0, 0, 0},
-    [DFX_STUTTER] = {50, 100, 0, 0}, [DFX_ROLL] = {30, 50, 70, 100},  [DFX_TAPESTOP] = {40, 40, 50, 0},
+    [DFX_PHASER] = {55, 80, 70, 100}, [DFX_GATE] = {70, 50, 90, 30},  [DFX_DROP] = {0, 0, 0, 0},
+    [DFX_STUTTER] = {70, 100, 0, 0}, [DFX_ROLL] = {50, 50, 70, 100},  [DFX_TAPESTOP] = {40, 40, 50, 0},
     [DFX_CRUSH] = {50, 40, 100, 20}, [DFX_REVERSE] = {60, 100, 0, 0}, [DFX_SIREN] = {0, 0, 0, 0}};
 
 /* ------------------------------------------------------------------------------------------------ the panel's --- */
@@ -211,12 +211,8 @@ int dubfx_shape_text(int fx, int k, char *out, int max)
     char t[4];
     if (fx == DFX_DROP && k == 0)
         return put(out, max, v < 25 ? "DRUMS+BASS" : v < 50 ? "DRUMS" : v < 75 ? "BASS" : "NO DRUMS");
-    if (fx == DFX_STUTTER && k == 0)
-        return put(out, max, v < 34 ? "1/8" : v < 67 ? "1/16" : "1/32");
-    if (fx == DFX_GATE && k == 0)
-        return put(out, max, v < 34 ? "1/8" : v < 67 ? "1/16" : "1/32");
-    if (fx == DFX_ROLL && k == 0)
-        return put(out, max, v < 34 ? "1/8" : v < 67 ? "1/16" : "1/32");
+    if ((fx == DFX_STUTTER || fx == DFX_GATE || fx == DFX_ROLL) && k == 0)   /* (UniPorno: five rates, a half note to a 32nd) */
+        return put(out, max, v < 20 ? "1/2" : v < 40 ? "1/4" : v < 60 ? "1/8" : v < 80 ? "1/16" : "1/32");
     if (fx == DFX_REVERSE && k == 0)
         return put(out, max, v < 25 ? "1/32" : v < 50 ? "1/16" : v < 75 ? "1/8" : "MAX");
     if (v >= 100) t[n++] = '1', t[n++] = '0', t[n++] = '0';
@@ -505,10 +501,11 @@ void dubfx_riser(int kind)
     ri_on = 1;
 }
 
-static void riser_run(float *m, uint32_t n, float *sx)
+static float riser_gain(void), riser_sdly(void), riser_srev(void);   /* (the sends page's riser column, below) */
+static void riser_run(float *m, uint32_t n, float *sx, float *sy)
 {
     uint32_t i;
-    float lvl = 0.8f * SU(SIP_RISER, 0), r = SU(SIP_RISER, 3), sf = 0.0f;
+    float lvl = 0.8f * SU(SIP_RISER, 0) * riser_gain(), r = SU(SIP_RISER, 3), sf = 0.0f, sd = riser_sdly(), sr_ = riser_srev();
     if (!ri_on) {
         ri_amp = 0.0f;
         return;
@@ -557,44 +554,59 @@ static void riser_run(float *m, uint32_t n, float *sx)
         if (ri_kind != 0) y = ri_s[1] * ri_q;
         y = fm_clampf(y * env * ri_gate * lvl * 2.0f, -1.0f, 1.0f);
         m[i] += y;
-        if (sx) sx[i] += y;
+        if (sx) sx[i] += y * sd;
+        if (sy) sy[i] += y * sr_;
         ri_amp = env * ri_gate;
         ri_t += 1.0f;
     }
 }
 
-void dubfx_siren(float *m, uint32_t n, float *sx)
+void dubfx_siren(float *m, uint32_t n, float *sx, float *sy)
 {
+    uint32_t i;
     siren_run(m, n, sx);
-    riser_run(m, n, sx);
+    if (sy)
+        for (i = 0; i < n; i++) sy[i] = sx ? sx[i] : 0.0f;   /* (the siren's own sends: the same for the delay and the reverb) */
+    riser_run(m, n, sx, sy);
 }
 
 /* ----------------------------------------------------------------------------------------------- the sends --- */
-static volatile int16_t snd_fx[DS_N] = {50, 0, 50, 50, 50};        /* the bass: 0, it had none */
-static volatile int16_t snd_dub[DS_N] = {50, 50, 50, 50, 50};
+/* the parts' sends: the chain (snd_fx), the DUB delay (snd_dub), UniPorno: the DUB reverb (snd_rev); the last column is the riser's:
+   its LEVEL in snd_fx (50: as the riser was in DUB/VNL, loud; it starts at 16) and its sends to the delay and the reverb */
+#define RISER_LVL0 16
+static volatile int16_t snd_fx[DS_NS] = {50, 0, 50, 50, 50, RISER_LVL0};   /* the bass: 0, it had none */
+static volatile int16_t snd_dub[DS_NS] = {50, 50, 50, 50, 50, 50};
+static volatile int16_t snd_rev[DS_NS] = {50, 50, 50, 50, 50, 50};
 float dubfx_send_fx(int part) { return part >= 0 && part < DS_N ? 0.02f * (float)snd_fx[part] : 1.0f; }
 float dubfx_send_dub(int part) { return part >= 0 && part < DS_N ? 0.02f * (float)snd_dub[part] : 1.0f; }
+float dubfx_send_rev(int part) { return part >= 0 && part < DS_N ? 0.02f * (float)snd_rev[part] : 1.0f; }
+static float riser_gain(void) { return 0.02f * (float)snd_fx[DS_RISER]; }
+static float riser_sdly(void) { return 0.02f * (float)snd_dub[DS_RISER]; }
+static float riser_srev(void) { return 0.02f * (float)snd_rev[DS_RISER]; }
 void dubfx_sends_reset(void)
 {
     int p;
-    for (p = 0; p < DS_N; p++) {
-        snd_fx[p] = p == DS_BASS ? 0 : 50;
+    for (p = 0; p < DS_NS; p++) {
+        snd_fx[p] = p == DS_BASS ? 0 : p == DS_RISER ? RISER_LVL0 : 50;
         snd_dub[p] = 50;
+        snd_rev[p] = 50;
     }
 }
 int dubfx_sends_custom(void)
 {
     int p;
-    for (p = 0; p < DS_N; p++)
-        if (snd_fx[p] != (p == DS_BASS ? 0 : 50) || snd_dub[p] != 50) return 1;
+    for (p = 0; p < DS_NS; p++)
+        if ((p < DS_N && snd_fx[p] != (p == DS_BASS ? 0 : 50)) || snd_dub[p] != 50 || snd_rev[p] != 50) return 1;   /* (the riser's level is not a send: the mix's own sums stay) */
     return 0;
 }
 void dubfx_send_knob(int part, int which, int detents)
 {
-    if (part < 0 || part >= DS_N) return;
-    if (which) snd_dub[part] = step_val(snd_dub[part], detents); else snd_fx[part] = step_val(snd_fx[part], detents);
+    if (part < 0 || part >= DS_NS) return;
+    if (which == 2) snd_rev[part] = step_val(snd_rev[part], detents);
+    else if (which) snd_dub[part] = step_val(snd_dub[part], detents);
+    else snd_fx[part] = step_val(snd_fx[part], detents);
 }
-int dubfx_send_val(int part, int which) { return part < 0 || part >= DS_N ? 0 : which ? snd_dub[part] : snd_fx[part]; }
+int dubfx_send_val(int part, int which) { return part < 0 || part >= DS_NS ? 0 : which == 2 ? snd_rev[part] : which ? snd_dub[part] : snd_fx[part]; }
 
 /* ---------------------------------------------------------------------------------------------- the pedalboard --- */
 static volatile uint8_t pd_off;           /* a bit per pedal: bypassed */
@@ -720,10 +732,15 @@ static float sr_lp(int fx)
     float u = U(fx, fx == DFX_ROLL ? 3 : 1);
     return u >= 0.95f ? 0.0f : 600.0f * pow2(5.0f * u);
 }
-static int sr_div32(int fx)           /* a slice's length in 32nds: an 8th, a 16th, a 32nd */
+static int sr_div32(int fx)           /* a slice's length in 32nds: a half, a quarter, an 8th, a 16th, a 32nd (UniPorno) */
 {
     int v = ep[fx][0];
-    return v < 34 ? 4 : v < 67 ? 2 : 1;
+    return v < 20 ? 16 : v < 40 ? 8 : v < 60 ? 4 : v < 80 ? 2 : 1;
+}
+static int gate_sixteenths(void)      /* the gate's step in 16ths (UniPorno: 8, 4, 2, 1; the 32nd: 0.5, kept as 1 for the grid's reset) */
+{
+    int v = ep[DFX_GATE][0];
+    return v < 20 ? 8 : v < 40 ? 4 : v < 60 ? 2 : 1;
 }
 
 void dubfx_step(float s16, int st)
@@ -731,7 +748,7 @@ void dubfx_step(float s16, int st)
     uint32_t m = held;
     int want = (m >> DFX_STUTTER & 1u) ? 1 : (m >> DFX_ROLL & 1u) ? 2 : (m >> DFX_REVERSE & 1u) ? 3 : 0;
     if (s16 > 100.0f) s16_len = s16;
-    if (ep[DFX_GATE][0] >= 34 || (st & 1) == 0) gate_n = 0;   /* the gate's step starts on the grid (8ths: even 16ths) */
+    { int gd = gate_sixteenths(); if (gd <= 1 || (st % gd) == 0) gate_n = 0; }   /* the gate's step starts on the grid (2: even 16ths; a half: every 8th) */
     if (!sr_ph) {
         if (want && !vx_stutter_held() && !vx_stuttering() && !vx_dub_tape_active()) {
             int fx = want == 1 ? DFX_STUTTER : want == 2 ? DFX_ROLL : DFX_REVERSE,
@@ -841,7 +858,7 @@ void dubfx_block(float *l, float *r, uint32_t n)
         float cr_L = pow2(13.0f - 11.0f * U(DFX_CRUSH, 0)) * 0.5f, cr_hold = 1.0f + 31.0f * U(DFX_CRUSH, 1) * U(DFX_CRUSH, 1);
         float cr_mix = U(DFX_CRUSH, 2), cr_drv = 1.0f + 3.0f * U(DFX_CRUSH, 3);
         float pa[2] = {0.0f, 0.0f};
-        float gperiod = s16_len * (ep[DFX_GATE][0] < 34 ? 2.0f : ep[DFX_GATE][0] < 67 ? 1.0f : 0.5f);
+        float gperiod = s16_len * (ep[DFX_GATE][0] < 20 ? 8.0f : ep[DFX_GATE][0] < 40 ? 4.0f : ep[DFX_GATE][0] < 60 ? 2.0f : ep[DFX_GATE][0] < 80 ? 1.0f : 0.5f);
         float gopen = 0.2f + 0.7f * U(DFX_GATE, 1), gfloor = 1.0f - 0.98f * U(DFX_GATE, 2);
         float gsm = 1.0f - fm_expf(-1.0f / (0.0005f * pow2(4.3f * U(DFX_GATE, 3)) * SR));
         if (aLP > 0.0f)      /* 7 kHz down to the knob's cutoff (200 Hz .. 12.8 kHz, kept under 7 kHz) */

@@ -1762,8 +1762,8 @@ static float voice_sample(voice_t *v)
    chunk is in pair (ph3 + i) / FX_PAIR; the sums of a pair are built in registers and stored once */
 #define NTRI (CHUNK / FX_PAIR + 2)
 static float t_s[NTRI], t_c[NTRI], t_d[NTRI]; /* the plate's send, the chords' bus, the delay's send */
-static float t_x[NTRI];                        /* DUB/VNL: the parts' mix weighted by their DUB sends (fx_process_pairs' x2) */
-static float sir_buf[CHUNK];                   /* DUB/VNL: the siren's own samples, to join t_x */
+static float t_x[NTRI], t_y[NTRI];             /* DUB/VNL: the parts' mix weighted by their DUB DELAY sends (fx_process_pairs' x2), UniPorno: by their REVERB sends (y2) */
+static float sir_buf[CHUNK], sir_buf2[CHUNK];  /* DUB/VNL: the siren's own samples, to join t_x; UniPorno: and t_y's (the riser's sends are its own) */
 static int snd_custom;                         /* DUB/VNL: a send not at its start (dubfx_sends_custom), this chunk's */
 static uint32_t ph3, tk, tt;                  /* the chunk's phase; render_seg's place: samples in its pair, index */
 static float ts, tc, td;                      /* render_seg's open pair's sums */
@@ -2651,7 +2651,7 @@ static const float pq_zero[CHUNK];
 static void mix_chunk(uint32_t c, int filt, unsigned live)
 {
     uint32_t o, i, k3 = ph3, t3 = 0;
-    float as = 0.0f, ac = 0.0f, ad = 0.0f, ax = 0.0f;
+    float as = 0.0f, ac = 0.0f, ad = 0.0f, ax = 0.0f, ay = 0.0f;
     /* the drums' bus silent and the compressor at rest (its gain the make-up, its level under the threshold): the
        compressor's scan and gain, and the drums' adds, are skipped (they would add zeros); its level still falls */
     int dz = !dr_live && cp_env <= cp_thr && cp_g == CP_MAKEUP;
@@ -2671,7 +2671,9 @@ static void mix_chunk(uint32_t c, int filt, unsigned live)
             float fk = dubfx_send_fx(DS_KEYS), fl = dubfx_send_fx(DS_LEAD), fp = dubfx_send_fx(DS_PAD),
                   fd = dubfx_send_fx(DS_DRUMS), fb = dubfx_send_fx(DS_BASS);
             float kd0 = dubfx_send_dub(DS_DRUMS), kd1 = dubfx_send_dub(DS_BASS), kd2 = dubfx_send_dub(DS_KEYS),
-                  kd3 = dubfx_send_dub(DS_LEAD), kd4 = dubfx_send_dub(DS_PAD);
+                  kd3 = dubfx_send_dub(DS_LEAD), kd4 = dubfx_send_dub(DS_PAD),
+                  kr0 = dubfx_send_rev(DS_DRUMS), kr1 = dubfx_send_rev(DS_BASS), kr2 = dubfx_send_rev(DS_KEYS),
+                  kr3 = dubfx_send_rev(DS_LEAD), kr4 = dubfx_send_rev(DS_PAD);
             float s0 = sendp[V_CHORD] * fk, s2 = lead_sp * fl, s3 = sendp[V_CANDY] * fl, s4 = sendp[V_PAD] * fp;
             float sd = SEND_DRUMS * fd, sb = sendp[V_CHORD] * fb;
             float cgl = kg0 + kgd * (float)o, cs = csend, ls = lsend * fl, lgl = lg;
@@ -2712,15 +2714,19 @@ static void mix_chunk(uint32_t c, int filt, unsigned live)
                 as += x * s0 + l2 * s2 + b3[i] * s3 + p4 * s4 + d[i] * sd + b1[i] * sb;
                 ac += x * fk + p4 * cs * fp;
                 ad += x * e0 + l2 * e2 + b3[i] * e3 + p4 * e4;
-                if (snd_custom) ax += x * kd2 + b1[i] * kd1 + l2 * kd3 + b3[i] * kd3 + p4 * kd4 + d[i] * kd0;
+                if (snd_custom) {
+                    ax += x * kd2 + b1[i] * kd1 + l2 * kd3 + b3[i] * kd3 + p4 * kd4 + d[i] * kd0;
+                    ay += x * kr2 + b1[i] * kr1 + l2 * kr3 + b3[i] * kr3 + p4 * kr4 + d[i] * kr0;
+                }
                 if (++k3 == FX_PAIR) {
                     t_s[t3] += as;
                     t_c[t3] += ac;
                     t_d[t3] += ad;
                     t_x[t3] += ax;
+                    t_y[t3] += ay;
                     t3++;
                     k3 = 0;
-                    as = ac = ad = ax = 0.0f;
+                    as = ac = ad = ax = ay = 0.0f;
                 }
             }
         } else
@@ -2743,6 +2749,7 @@ static void mix_chunk(uint32_t c, int filt, unsigned live)
         t_c[t3] += ac;
         t_d[t3] += ad;
         t_x[t3] += ax;
+        t_y[t3] += ay;
     }
     if (gain_n || gain != 1.0f)
         for (i = 0, k3 = ph3, t3 = 0; i < c; i++) { /* (each pair at its last sample's gain) */
@@ -2808,7 +2815,8 @@ static void duck_chunk(uint32_t c)
 #define ST_N 9600
 #define ST_F 220.0f
 static int16_t st_buf[ST_N] VX_POOL;
-static uint32_t st_len = 2u, st_pos, st_rec;    /* in samples at the full rate; st_rec: halves caught */
+static uint32_t st_len = 2u, st_pos, st_rec;    /* in samples at the full rate; st_rec: the samples caught (each st_dec of the full rate's) */
+static uint32_t st_dec = 2u;                    /* UniPorno: 2 (half rate), or 4 for a slice longer than 2 * ST_N (a half note at 170 BPM: a quarter of the rate) */
 static float st_k, st_acc;
 static int st_mode;
 /* a held stutter's (G5: vx_stutter_hold, sthold.c): the song's own calls ignored while st_hold; its low-pass on the
@@ -2822,11 +2830,12 @@ void vx_stutter(int mode, uint32_t len)
 {
     if (st_hold || ts_state) return;
     if (mode == 1) {
-        st_len = len < 2u ? 2u : len > 2u * ST_N ? 2u * ST_N : len;   /* ponytail: cut, not resampled, below 70 BPM */
+        st_dec = len > 2u * ST_N ? 4u : 2u;
+        st_len = len < 2u ? 2u : len > st_dec * ST_N ? st_dec * ST_N : len;   /* ponytail: cut, not resampled, below 35 BPM (a half note) */
         st_rec = st_pos = 0;
         st_acc = 0.0f;
     } else if (mode == 3) {
-        st_len = len < 2u ? 2u : len < 2u * st_rec ? len : 2u * st_rec;
+        st_len = len < 2u ? 2u : len < st_dec * st_rec ? len : st_dec * st_rec;
         mode = 2;
     }
     if (mode == 2) {
@@ -2851,7 +2860,7 @@ void vx_stutter_hold(int mode, uint32_t len, float lp_hz)
 
 void vx_stutter_free(void) { st_hold = 0; }
 void vx_stutter_rev(int on) { st_rev = (uint8_t)(on != 0); }
-uint32_t vx_stutter_max(void) { return 2u * ST_N; }
+uint32_t vx_stutter_max(void) { return 4u * ST_N; }   /* (a longer slice than 2 * ST_N is caught at a quarter of the rate) */
 int vx_stutter_held(void) { return st_hold; }
 
 void vx_stutter_fig(int fig, int st, float step_samples)
@@ -2963,21 +2972,25 @@ static void stutter_block(float *l, float *r, uint32_t n)
     }
     for (i = 0; i < n; i++) {
         float y = 0.0f, t = st_mode == 2 ? 1.0f : 0.0f;
-        if (st_mode == 1 && st_rec < st_len / 2u) {   /* catch: the pair's mono average */
+        if (st_mode == 1 && st_rec < st_len / st_dec) {   /* catch: the group's mono average (2 samples, or 4 for a long slice) */
             float m = 0.25f * (l[i] + r[i]);
-            if ((st_pos++ & 1u) == 0u) st_acc = m;
-            else {
-                float v = (st_acc + m) * 32767.0f;
+            uint32_t g = st_pos++ & (st_dec - 1u);
+            st_acc = g == 0u ? m : st_acc + m;
+            if (g == st_dec - 1u) {
+                float v = st_acc * (2.0f / (float)st_dec) * 32767.0f;
                 st_buf[st_rec++] = (int16_t)(v > 32767.0f ? 32767.0f : v < -32767.0f ? -32767.0f : v);
             }
         }
         st_k += t > st_k ? 1.0f / ST_F : t < st_k ? -1.0f / ST_F : 0.0f;
         st_k = st_k < 0.0f ? 0.0f : st_k > 1.0f ? 1.0f : st_k;
         if (st_k > 0.0f && st_mode != 1) {
-            uint32_t p = st_pos % st_len, q = st_rev ? st_len - 1u - p : p, h = q >> 1,
+            uint32_t p = st_pos % st_len, q = st_rev ? st_len - 1u - p : p, h = q / st_dec,
                      h1 = st_rev ? (h ? h - 1u : h) : (h + 1u < st_rec ? h + 1u : h);   /* (DUB/VNL: q, the slice backwards) */
             float e = 1.0f, a = (float)st_buf[h < st_rec ? h : 0] * (1.0f / 32767.0f);
-            if (q & 1u) a = 0.5f * (a + (float)st_buf[h1] * (1.0f / 32767.0f));
+            if (q % st_dec) {                                   /* (between two caught samples: linear) */
+                float fr = (float)(q % st_dec) * (1.0f / (float)st_dec), b = (float)st_buf[h1] * (1.0f / 32767.0f);
+                a += (b - a) * fr;
+            }
             if ((float)p < ST_F) e = (float)p / ST_F;
             else if ((float)(st_len - p) < ST_F) e = (float)(st_len - p) / ST_F;
             y = a * e;
@@ -3012,6 +3025,7 @@ void vx_render(float *l, float *r, uint32_t n)
         memset(t_c, 0, sizeof t_c);
         memset(t_d, 0, sizeof t_d);
         memset(t_x, 0, sizeof t_x);
+        memset(t_y, 0, sizeof t_y);
         {
             float cd = fx_chorus_dry();
             cg += (cd - cg) * 0.25f; /* the chorus's dry scale, eased over a few chunks */
@@ -3070,13 +3084,16 @@ void vx_render(float *l, float *r, uint32_t n)
             pf_add(PF_BUS, t - pt);
             pt = t;
         }
-        dubfx_siren(ch_m, c, snd_custom ? sir_buf : NULL);   /* DUB/VNL: the dub siren joins the music, so the delay and reverb catch it */
+        dubfx_siren(ch_m, c, snd_custom ? sir_buf : NULL, snd_custom ? sir_buf2 : NULL);   /* DUB/VNL: the dub siren joins the music, so the delay and reverb catch it */
         if (snd_custom) { /* (and the DUB sends' sums, which the parts' mix alone made) */
             uint32_t q;
             for (q = 0; q < c; q++)
-                t_x[(ph3 + q) / FX_PAIR] += sir_buf[q];
+                {
+                    t_x[(ph3 + q) / FX_PAIR] += sir_buf[q];
+                    t_y[(ph3 + q) / FX_PAIR] += sir_buf2[q];
+                }
         }
-        fx_process_pairs(ch_m, ch_s, t_s, t_c, t_d, snd_custom ? t_x : NULL, c, drums_kick_env());
+        fx_process_pairs(ch_m, ch_s, t_s, t_c, t_d, snd_custom ? t_x : NULL, snd_custom ? t_y : NULL, c, drums_kick_env());
         for (k = 0; k < c; k++) {
             l[done + k] += ch_m[k];
             r[done + k] += ch_s[k];

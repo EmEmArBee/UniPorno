@@ -17,12 +17,8 @@ int ui_kit_pick(const song_roll_t *r, int sampled_ok)
     uint32_t x = r->seed ? r->seed : 1u, q;
     if (ch_flags(ROW_KIT, kit) < 0 || CH_STATUS(ch_flags(ROW_KIT, kit)) < 2)   /* (retired or removed: swapped) */
         return -1;
-    if (set && set->flavor == FL_JUNGLE) {   /* UniPorno: the crunchy machine, the big room or the boom-bap machine: a break's kits */
-        static const uint8_t JK[4] = {2, 4, 6, 4};   /* (the kit row's shipped kits: Crunchy machine, Room - big, Boom-bap machine) */
-        int k = JK[((x * 1103515245u + 12345u) >> 16) & 3u];
-        if (!sampled_ok && SONG_KIT_IS_SAMPLED(k)) k = 2;
-        return SONG_KIT_PRESET + k;
-    }
+    if (set && set->flavor == FL_JUNGLE)   /* UniPorno: the songs always start on Soft brushes or the Jazz machine (the kit row can change it) */
+        return ((x * 1103515245u + 12345u) >> 16) & 1u ? KIT_BRUSHES : SONG_KIT_PRESET + 7;
     if (set) {
         int fk = CH_FAM(ch_flags(ROW_KEYS, set->chords)), fl = CH_FAM(ch_flags(ROW_LEAD, set->lead));
         if (ch_flags(ROW_KEYS, set->chords) >= 0 && (fk == CH_ACOUSTIC || fk == CH_SYNTH))

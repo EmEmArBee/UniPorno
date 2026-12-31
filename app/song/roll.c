@@ -161,7 +161,7 @@ static void cands(const song_roll_t *r, int f, cands_t *c)
             if (prog_drawn(&p[i], mood, mode) && p[i].kind <= PK_JAZZY) add(c, p[i].id, kind_w[p[i].kind] * 840u / (uint32_t)cnt[p[i].kind]);
         break;
     }
-    case RF_COLOR: for (i = 0; i < 3; i++) add(c, i, LIB_MOODS[mood].color_w[i]); break;
+    case RF_COLOR: for (i = 1; i < 3; i++) add(c, i, LIB_MOODS[mood].color_w[i] ? LIB_MOODS[mood].color_w[i] : 1u); break;   /* UniPorno: the richer colors only (9ths, 11ths: the chords of a liquid roll) */
     case RF_SET:   /* (with no sample bank, the synth sets only: lib_set_playable) */
         for (i = 0; i < LIB_NSETS; i++)
             if ((LIB_SETS[i].moods & (1 << mood)) && LIB_SETS[i].flavor == FL_JUNGLE && lib_set_playable(&LIB_SETS[i])) add(c, LIB_SETS[i].id, 1);   /* UniPorno's sets only */

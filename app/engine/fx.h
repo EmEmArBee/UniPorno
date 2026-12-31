@@ -45,8 +45,9 @@ void fx_process_buses(float *l, float *r, const float *ch, const float *dl, uint
    the call); r is output only. n at most 256. */
 #define FX_PAIR 2u
 uint32_t fx_phase(void);
-void fx_process_pairs(float *l, float *r, const float *s2, const float *c2, const float *d2, const float *x2, uint32_t n, float duck);
-/* (DUB/VNL: x2, the pair sums of the parts' mix weighted by their DUB sends, or NULL: the master mix's own, per sample) */
+void fx_process_pairs(float *l, float *r, const float *s2, const float *c2, const float *d2, const float *x2, const float *y2, uint32_t n, float duck);
+/* (DUB/VNL: x2, the pair sums of the parts' mix weighted by their DUB DELAY sends, or NULL: the master mix's own, per sample;
+   UniPorno: y2 the same weighted by their DUB REVERB sends, or NULL: x2 for both) */
 /* The chorus's depth on the chords' bus, 0-1 (the chords patch's chorus; it ramps). */
 void fx_chorus(float depth);
 /* What the chords' dry is scaled by so the chorus's wet does not raise their level (1 with the chorus off or shut). */

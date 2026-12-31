@@ -441,7 +441,10 @@ static int dubui_press(ui_nav_t *n, int control, int detents)
 {
     int k = control - UI_CTL_KNOB(0);
     char t[UI_MSG], head[UI_MSG];
-    int parts = nav_id(n) == US_MIXER && !du_fx && !du_lfo && !du_rec && !du_snd;   /* (UniPorno: the Parts screen has the effects' keys, and the macros) */
+    int parts;
+    if (du_snd && nav_id(n) != US_LEVELS_KNOBS2) du_snd = 0;   /* (the sends page belongs to its screen: left by any way, the knobs are the screen's again) */
+    if (du_mk && nav_id(n) != US_NOW) du_mk = du_mk_used = 0;
+    parts = nav_id(n) == US_MIXER && !du_fx && !du_lfo && !du_rec && !du_snd;   /* (UniPorno: the Parts screen has the effects' keys, and the macros) */
     if (k >= 0 && k <= 3 && detents && ((nav_id(n) == US_NOW && !du_fx && !du_lfo && !du_rec && !du_snd) || (parts && du_last < 0))) {   /* UniPorno's macros */
         du_macro(n, k, detents);
         return 1;
@@ -455,28 +458,28 @@ static int dubui_press(ui_nav_t *n, int control, int detents)
         return 1;
     }
     if (du_snd && control == UI_CTL_ENCODER(EN_SELECT) && detents) {   /* SELECT: the part; back past the first */
-        static const char *const PN[DS_N] = {"DRUMS", "BASS", "KEYS", "LEAD", "PAD"};
+        static const char *const PN[DS_NS] = {"DRUMS", "BASS", "KEYS", "LEAD", "PAD", "RISER"};
         if (detents < 0 && du_snd_part == 0) {
             du_snd = 0;
             du_last_id = 0xFFFFFFFFu;
             return 1;
         }
-        du_snd_part = (uint8_t)(detents > 0 ? (du_snd_part + 1 < DS_N ? du_snd_part + 1 : DS_N - 1) : du_snd_part - 1);
+        du_snd_part = (uint8_t)(detents > 0 ? (du_snd_part + 1 < DS_NS ? du_snd_part + 1 : DS_NS - 1) : du_snd_part - 1);
         du_last_id = 0xFFFFFFFFu;
         say(n, "SENDS", PN[du_snd_part]);
         return 1;
     }
     if (du_snd && control >= UI_CTL_KNOB(0) && control <= UI_CTL_KNOB(3) && detents) {   /* K1: the chain, K2: the DUB */
-        static const char *const PN[DS_N] = {"DRUMS", "BASS", "KEYS", "LEAD", "PAD"};
+        static const char *const PN[DS_NS] = {"DRUMS", "BASS", "KEYS", "LEAD", "PAD", "RISER"};
         int k0 = control - UI_CTL_KNOB(0);
         char t0[UI_MSG], h0[UI_MSG];
         t0[0] = h0[0] = 0;
-        if (k0 > 1) { say(n, "SENDS", "K1 FX  K2 DUB"); return 1; }
+        if (k0 > 2) { say(n, "SENDS", "K1 FX  K2 DELAY  K3 REVERB"); return 1; }
         dubfx_send_knob(du_snd_part, k0, detents);
         du_itoa(t0, dubfx_send_val(du_snd_part, k0) * 2);
         du_cat(t0, " %", UI_MSG);
         du_cat(h0, PN[du_snd_part], UI_MSG);
-        du_cat(h0, k0 ? " DUB SEND" : " FX SEND", UI_MSG);
+        du_cat(h0, k0 == 2 ? " DUB REVERB SEND" : k0 ? " DUB DELAY SEND" : du_snd_part == DS_RISER ? " LEVEL" : " FX SEND", UI_MSG);
         say(n, h0, t0);
         du_last_id = 0xFFFFFFFFu;
         return 1;
@@ -791,34 +794,44 @@ static void du_draw_rec(const ui_nav_t *n)
 /* the sends: five parts side by side, two bars each (the chain's, the DUB's); 50 is the start (the bass's chain bar starts empty) */
 static void du_draw_snd(const ui_nav_t *n)
 {
-    static const char *const PN[DS_N] = {"DRUMS", "BASS", "KEYS", "LEAD", "PAD"};
-    int p;
+    static const char *const PN[DS_NS] = {"DRUMS", "BASS", "KEYS", "LEAD", "PAD", "RISER"};
+    int p, w;
     char t[12];
+    uint16_t bc[3];
+    bc[0] = UI_COLORS[UC_AMB];
+    bc[1] = UI_COLORS[UC_HI];
+    bc[2] = UI_COLORS[UC_WHITE];
     du_header(n, "SENDS", PN[du_snd_part], 1);
     cv_begin(240, 128, UI_COLORS[UC_BLACK]);
-    for (p = 0; p < DS_N; p++) {
-        int32_t x = 2 + p * 48;
-        int w, sel = p == du_snd_part;
-        cv_rect(x, 0, 46, 126, sel ? UI_COLORS[UC_WHITE] : UI_COLORS[UC_LINE]);
-        cv_rect(x + 1, 1, 44, 124, UI_COLORS[UC_BLACK]);
-        du_text_c(x + 23, 4, &FONT_T, PN[p], sel ? UI_COLORS[UC_WHITE] : UI_COLORS[UC_DIM]);
-        for (w = 0; w < 2; w++) {
-            int v = dubfx_send_val(p, w), hgt = v;                 /* 0..100 px */
-            int32_t bx = x + 6 + w * 20;
-            cv_rect(bx, 18, 12, 100, UI_COLORS[UC_LINE]);
-            if (hgt) cv_rect(bx, 18 + 100 - hgt, 12, hgt, w ? UI_COLORS[UC_HI] : UI_COLORS[UC_AMB]);
-            du_itoa(t, v * 2);
-            du_text_c(bx + 6, 104, &FONT_T, t, v ? UI_COLORS[UC_WHITE] : UI_COLORS[UC_GRAY]);
+    for (p = 0; p < DS_NS; p++) {                              /* six columns of three bars: the chain, the DUB delay, the DUB reverb */
+        int32_t x = 1 + p * 40;
+        int sel = p == du_snd_part;
+        cv_rect(x, 0, 38, 126, sel ? UI_COLORS[UC_WHITE] : UI_COLORS[UC_LINE]);
+        cv_rect(x + 1, 1, 36, 124, UI_COLORS[UC_BLACK]);
+        du_text_c(x + 19, 4, &FONT_T, PN[p], sel ? UI_COLORS[UC_WHITE] : UI_COLORS[UC_DIM]);
+        for (w = 0; w < 3; w++) {
+            int v = dubfx_send_val(p, w);                       /* 0..100 px */
+            int32_t bx = x + 4 + w * 11;
+            cv_rect(bx, 18, 9, 100, UI_COLORS[UC_LINE]);
+            if (v) cv_rect(bx, 18 + 100 - v, 9, v, bc[w]);
         }
     }
     ui_send(36);
     cv_begin(240, 76, UI_COLORS[UC_BLACK]);
-    cv_text(8, 6, &FONT_T, "K1 FX SEND", UI_COLORS[UC_AMB]);
-    cv_text(96, 6, &FONT_T, "(VNL-1'S CHORUS, DELAY, PLATE)", UI_COLORS[UC_DIM]);
-    cv_text(8, 22, &FONT_T, "K2 DUB SEND", UI_COLORS[UC_HI]);
-    cv_text(96, 22, &FONT_T, "(THE DUB DELAY AND REVERB)", UI_COLORS[UC_DIM]);
-    cv_text(8, 42, &FONT_T, "SELECT: PART   100 % IS AS BEFORE", UI_COLORS[UC_GRAY]);
-    cv_text(8, 56, &FONT_T, du_snd_part == DS_BASS ? "THE BASS HAD NO FX SEND: 0 IS NONE" : "ENV: BACK", UI_COLORS[UC_GRAY]);
+    t[0] = 0;
+    cv_text(8, 6, &FONT_T, du_snd_part == DS_RISER ? "K1 LEVEL" : "K1 FX", bc[0]);
+    du_itoa(t, dubfx_send_val(du_snd_part, 0) * 2);
+    cv_text(90, 6, &FONT_T, t, UI_COLORS[UC_WHITE]);
+    cv_text(8, 20, &FONT_T, "K2 DUB DELAY", bc[1]);
+    t[0] = 0;
+    du_itoa(t, dubfx_send_val(du_snd_part, 1) * 2);
+    cv_text(90, 20, &FONT_T, t, UI_COLORS[UC_WHITE]);
+    cv_text(8, 34, &FONT_T, "K3 DUB REVERB", bc[2]);
+    t[0] = 0;
+    du_itoa(t, dubfx_send_val(du_snd_part, 2) * 2);
+    cv_text(90, 34, &FONT_T, t, UI_COLORS[UC_WHITE]);
+    cv_text(8, 52, &FONT_T, du_snd_part == DS_RISER ? "SELECT: PART   100 % IS THE OLD RISER" : "SELECT: PART   100 % IS AS BEFORE", UI_COLORS[UC_GRAY]);
+    cv_text(8, 64, &FONT_T, du_snd_part == DS_BASS ? "THE BASS HAD NO FX SEND: 0 IS NONE" : "ENV: BACK", UI_COLORS[UC_GRAY]);
     ui_send(164);
 }
 

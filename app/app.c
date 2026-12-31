@@ -1330,6 +1330,12 @@ static uint32_t seed32(uint32_t code) { code &= 0xFFFFu; return (code << 16) | (
 static uint32_t seed_code(uint32_t x) { x = (x >> 16) ^ x; x &= 0xFFFFu; return x ? x : 0x5EEDu; }
 static uint32_t seed_req;               /* Settings' NEXT SEED typed (code + 1; 0: none), taken by the main loop */
 static uint16_t mb_code;                /* the code the mailbox's song was rolled from */
+/* UniPorno: KEY, TEMPO, MOTION and MOOD turned while the song waits (stopped): they change the ready song, as it will play (the
+   main loop rolls it again from the same code, with these set in the roll); a bit each: the roll field's index in rdy_rf */
+static const uint8_t RDY_RF[4] = {RF_KEY, RF_TEMPO, RF_MOTION, RF_MOOD};
+static int16_t rdy_val[4];
+static uint8_t rdy_mask, rdy_req;
+static uint16_t rdy_code;
 
 /* The first seed, in the main loop. The simulator (and the emulator) seed from the time alone, so a script plays
    the same songs every run. The FM-1 boots in nearly the same number of milliseconds every time, so it also mixes
@@ -1605,6 +1611,17 @@ static void roll_next(void)             /* main loop: keep the mailbox full */
 #endif
         next_seed = code;
     }
+    if (rdy_req && seeded) {             /* a ready song's field turned: the same song rolled again, the field set */
+        rdy_req = 0;
+#if UI_RT
+        if (mb_full && !mb_recalled) {
+            mb_full = 0;
+            BARRIER();
+            next_seed = mb_code;
+            rdy_code = mb_code;
+        }
+#endif
+    }
     if (mb_full || !seeded)
         return;
 #if VNL_UI_RUNTIME
@@ -1617,6 +1634,14 @@ static void roll_next(void)             /* main loop: keep the mailbox full */
 #endif
     for (t = 0;; t++) {                  /* (with locks: a seed whose song can't hold them passed over) */
         roll_song(0, seed32(next_seed), &mb_roll);   /* (UniPorno: from the code alone) */
+        if (rdy_mask) {                  /* the fields turned on the ready song (only for that song: another code leaves them) */
+            if ((uint16_t)next_seed == rdy_code) {
+                int q;
+                for (q = 0; q < 4; q++)
+                    if (rdy_mask >> q & 1u) roll_set(&mb_roll, RDY_RF[q], rdy_val[q]);
+            } else
+                rdy_mask = 0;
+        }
 #if defined(PLAT_HOST) && !defined(PLAT_WEB)
         if (set_override && !rolled_any)
             roll_set(&mb_roll, RF_SET, set_override);
@@ -2476,7 +2501,19 @@ static ui_activity_t ui_hact;
 /* the mock's engine, as the simulator's app has it: a row's change to the render (C_ROW: the song's request), play,
    a new song, a part's re-roll (its salt drawn anew; the drums' pattern too), the listening and the mixer at once */
 static const uint8_t UI_PART_BUS[] = {V_KICK, V_BASS, V_CHORD, V_PAD, V_LEAD, 0};
-static void ui_e_set(int row, int v) { post(C_ROW, row, v); }
+static void ui_e_set(int row, int v)
+{
+    if (!ui_hsnap.has_song && ui_hsnap.ready) {   /* UniPorno: stopped, a song ready: key, tempo, motion and mood turn the ready song */
+        int q = row == ROW_KEY ? 0 : row == ROW_TEMPO ? 1 : row == ROW_MOTION ? 2 : row == ROW_MOOD ? 3 : -1;
+        if (q >= 0) {
+            rdy_val[q] = (int16_t)v;
+            rdy_mask |= (uint8_t)(1u << q);
+            rdy_req = 1;
+        }
+        return;
+    }
+    post(C_ROW, row, v);
+}
 static void ui_e_play(void) { post(C_PLAY, 0, 0); }
 static void ui_e_reroll(void) { post(C_NEW, 0, 0); }
 static void ui_e_reroll_part(int p)

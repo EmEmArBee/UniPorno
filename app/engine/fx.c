@@ -1147,7 +1147,7 @@ static inline float rd(const float *b, uint32_t mask, uint32_t w, float d)
    clip. The plate on the send; the chorus on the chords' bus and the tape delay on its send, their mid and side
    through the dust's low-pass (at their rate) and the duck's gain (its value at the block's end), so they sit in the
    dusted music. The state in locals. */
-static void wet_run(float *l, float *r, const float *s2, const float *c2, const float *d2, const float *x2, uint32_t n)
+static void wet_run(float *l, float *r, const float *s2, const float *c2, const float *d2, const float *x2, const float *y2, uint32_t n)
 {
     dubfx_wet_t dbx;   /* DUB/VNL: the panel's delay, reverb and effects; all identity when nothing is engaged */
     float dlpk, dfbk, dtt, dsm, rsm, ksd, ksr, dgl, dduck, dret, chm;
@@ -1199,7 +1199,7 @@ static void wet_run(float *l, float *r, const float *s2, const float *c2, const 
             ph = 0;
         if (!(ph & 1u)) { /* a pair complete: its sums in */
             acc += rsm * s2[t];
-            if (x2) { acc += ksr * x2[t]; ad += ksd * x2[t]; }
+            if (x2) { acc += ksr * (y2 ? y2[t] : x2[t]); ad += ksd * x2[t]; }   /* (UniPorno: y2, the reverb's own sends; x2 the delay's) */
             ac += c2[t];
             ad += dsm * d2[t];
             t++;
@@ -1296,7 +1296,7 @@ static void wet_run(float *l, float *r, const float *s2, const float *c2, const 
     }
     if (ph & 1u) { /* a pair left open: its part so far carried */
         acc += rsm * s2[t];
-        if (x2) { acc += ksr * x2[t]; ad += ksd * x2[t]; }
+        if (x2) { acc += ksr * (y2 ? y2[t] : x2[t]); ad += ksd * x2[t]; }   /* (UniPorno: y2, the reverb's own sends; x2 the delay's) */
         ac += c2[t];
         ad += dsm * d2[t];
     }
@@ -1339,7 +1339,7 @@ uint32_t fx_phase(void)
     return w_ph & 1u;
 }
 
-void fx_process_pairs(float *l, float *r, const float *s2, const float *c2, const float *d2, const float *x2, uint32_t n, float duck)
+void fx_process_pairs(float *l, float *r, const float *s2, const float *c2, const float *d2, const float *x2, const float *y2, uint32_t n, float duck)
 {
     uint32_t i;
     float dt = fm_clampf((duck - DUCK_THR) * (1.0f / (1.0f - DUCK_THR)), 0.0f, 1.0f);
@@ -1354,7 +1354,7 @@ void fx_process_pairs(float *l, float *r, const float *s2, const float *c2, cons
     }
     dust_run(l, n, dt * dt);
     if (wet_active())
-        wet_run(l, r, s2, c2, d2, x2, n);
+        wet_run(l, r, s2, c2, d2, x2, y2, n);
     else
         for (i = 0; i < n; i++)
             l[i] = r[i] = clip(l[i]);
@@ -1392,7 +1392,7 @@ void fx_process_buses(float *l, float *r, const float *ch, const float *dl, uint
                 t++;
             }
         }
-        fx_process_pairs(l + d, r + d, s2, c2, d2, NULL, b, duck);
+        fx_process_pairs(l + d, r + d, s2, c2, d2, NULL, NULL, b, duck);
         d += b;
     }
 }

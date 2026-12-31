@@ -22,10 +22,10 @@ expect playing 0
 expect songs 0
 expect voices 0
 expect peak_db_max <-90
-# the knobs do nothing while stopped
+# UniPorno: the knobs turn the ready song while stopped (KEY, TEMPO, MOTION, MOOD): nothing plays
 turn K1 1
 wait 50
-said_none
+said KEY
 wait 3000
 expect playing 0
 expect songs 0

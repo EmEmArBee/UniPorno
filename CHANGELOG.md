@@ -1,5 +1,18 @@
 # Changelog
 
+## UniPorno 2.2.0
+
+- Genre: a jungle song's bass is a deep sub (roots only on the one and the kick's hits at the 'and' of 2 and of 3, each held to the
+  next, or one note over the whole chord), the keys are held and half notes (the sparse comp rows), the chords are the rich colors.
+- Kits: the songs start on Soft brushes or the Jazz machine.
+- The CPU guard sheds the notes (tails, voices, thinning) before the bed and the plate, which now go last (the DUB reverb and the
+  world were what a busy 170 BPM song lost first).
+- KEY, TEMPO, MOTION and MOOD turn the ready song while stopped (the main loop rolls it again from the same code); a sends page or a
+  held key that outlived its screen no longer takes the knobs.
+- Sends: the DUB delay and the DUB reverb have their own send per part; a RISER column (its LEVEL, delay and reverb sends); the riser
+  starts at 32 % of its old level (100 % on the page is the old one).
+- Stutter, roll and gate: five rates, from 1/2 to 1/32 (a slice longer than the buffer's half-rate 0.43 s is caught at a quarter rate).
+
 ## UniPorno 2.1.0
 
 - Drums: 35 patterns converted from the supplied MIDI files (Breakbeat, Drum'n'Bass, Ambient; deduplicated, one kick on the one,

@@ -208,7 +208,15 @@ static void request(ui_nav_t *n, int f, int d, int wrap)
     ui_bag_t b;
     char t[UI_VALUE_MAX];
     int from, v, playing, bar = bar_now(n);
-    if (!has_song(n)) return;
+    if (!has_song(n)) {                               /* UniPorno: stopped with a song ready, KEY, TEMPO, MOTION and MOOD turn it at once */
+        if (!(n->live && n->live->ready) || !(def->row == ROW_KEY || def->row == ROW_TEMPO || def->row == ROW_MOTION || def->row == ROW_MOOD)) return;
+        bag(n, &b);
+        from = ui_field_now(&b, f);
+        v = field_move(n, f, from, d, wrap);
+        if (v != from && n->eng && n->eng->set) n->eng->set(def->row, v);
+        say(n, UI_STR(def->name), ui_field_text(&b, f, v, t));
+        return;
+    }
     bag(n, &b);
     playing = ui_field_now(&b, f);
     from = n->req_at[f] >= 0 ? n->req_val[f] : playing;

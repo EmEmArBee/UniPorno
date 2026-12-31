@@ -51,7 +51,7 @@ enum { SIW_SINE, SIW_SQUARE, SIW_TRIANGLE, SIW_SAW, SIW_ISAW, SIW_NOISE, SIW_N }
 enum { SIP_OSC, SIP_LFO, SIP_ENV, SIP_SEND, SIP_RISER, SIP_N };
 extern const char *const SIW_NAME[SIW_N];
 extern const char *const SIP_NAME[SIP_N];
-void dubfx_siren(float *m, uint32_t n, float *sx);   /* sx, if not NULL, gets the siren's own samples too (zeros when it is silent) */
+void dubfx_siren(float *m, uint32_t n, float *sx, float *sy);   /* (UniPorno: sy the same for the reverb's sends) */   /* sx, if not NULL, gets the siren's own samples too (zeros when it is silent) */
 void dubfx_siren_key(int wave, int on);       /* a waveform's key down / up (the siren's own gate) */
 void dubfx_riser(int kind);                   /* a white-noise riser, kind 0..3 (the keys C D E F of the top): 2, 4, 8, 16 beats of the song's tempo */
 int dubfx_riser_active(void);
@@ -67,12 +67,13 @@ int dubfx_siren_text(int page, int k, char *out, int max);
 /* the mixer's sends per part (ENV's second screen after the levels): each part's send into VNL-1's own chain (the chorus, the
    delay, the plate: a factor of what the part had, 1 at 50) and into the DUB delay and reverb (a factor of the DUB's send, 1 at 50).
    The bass had no send into the chain: its value is how much of the keys' it gets (0 at the start). At the defaults nothing changes. */
-enum { DS_DRUMS, DS_BASS, DS_KEYS, DS_LEAD, DS_PAD, DS_N };
+enum { DS_DRUMS, DS_BASS, DS_KEYS, DS_LEAD, DS_PAD, DS_N, DS_RISER = DS_N, DS_NS };   /* (UniPorno: DS_RISER, the sends page's last: its LEVEL, its DELAY and REVERB sends) */
 float dubfx_send_fx(int part);
-float dubfx_send_dub(int part);
+float dubfx_send_dub(int part);                /* the DUB DELAY's send */
+float dubfx_send_rev(int part);                /* UniPorno: the DUB REVERB's own send */
 void dubfx_sends_reset(void);                 /* UniPorno: the sends back to their start (a new song, when KEEP MIX is off) */
 int dubfx_sends_custom(void);                 /* any send not at its start: the mix then keeps the parts' buses apart (voices.c) */
-void dubfx_send_knob(int part, int which, int detents);   /* which 0 the chain, 1 the DUB */
+void dubfx_send_knob(int part, int which, int detents);   /* which 0 the chain (the riser: its level), 1 the DUB delay, 2 the DUB reverb */
 int dubfx_send_val(int part, int which);      /* 0..100 */
 
 /* the REC pedalboard's stages: a pedal's bypass (the chain's order is the engine's, not the panel's) */
