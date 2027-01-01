@@ -29,6 +29,17 @@ jobs:
         with:
           submodules: recursive
 
+      # A file upload through the web page drops the scripts' executable bit (build.sh: Permission denied), and the repo's base
+      # pointer may be older than the code needs (app.c uses fm1-base's pal_bg, plat_ticks24): so the scripts get their mode here
+      # and base is checked out at the commit UniPorno was built and tested with (fm1-base, branch vnl-1).
+      - name: Scripts and fm1-base
+        run: |
+          set -e
+          find . -name '*.sh' -not -path './base/*' -exec chmod +x {} +
+          git -C base fetch --quiet origin vnl-1
+          git -C base checkout --quiet 65a5cf5fd7815096603808e124a7b67be35b55ac
+          git -C base log -1 --format='fm1-base %h %s'
+
       # The version of this build: the highest release tag with the same major.minor as VERSION, plus one patch (VERSION
       # only gives the major.minor, and the patch if there is no tag yet). It no longer depends on VERSION being bumped and
       # committed, on the branch the run is on, or on what a file upload left in VERSION. A pushed tag vX.Y.Z is its own version.
